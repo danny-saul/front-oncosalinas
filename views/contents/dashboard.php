@@ -19,7 +19,7 @@
 
         <div class="row">
 
-            <div class="col-lg-3 col-6">
+        <!--     <div class="col-lg-3 col-6">
                 <div class="small-box bg-info">
                     <div class="inner">
                         <h3 id="cantidad-usuarios" class="text-dark">0</h3>
@@ -31,7 +31,7 @@
                     <a href="<?=BASE?>gestion/registrarpacientes" class="small-box-footer">Ver Mas <i
                             class="fas fa-arrow-circle-right"></i></a>
                 </div>
-            </div>
+            </div> -->
 
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-success">
@@ -47,7 +47,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-6">
+    <!--         <div class="col-lg-3 col-6">
                 <div class="small-box bg-warning">
                     <div class="inner">
                         <h3 id="total-compras">0</h3>
@@ -59,8 +59,8 @@
                     <a href="#" class="small-box-footer">Ver Mas <i class="fas fa-arrow-circle-right"></i></a>
                 </div>
             </div>
-
-            <div class="col-lg-3 col-6">
+ -->
+         <!--    <div class="col-lg-3 col-6">
                 <div class="small-box bg-danger">
                     <div class="inner">
                         <h3 id="total-ventas" class="text-dark">0</h3>
@@ -71,9 +71,9 @@
                     </div>
                     <a href="#" class="small-box-footer">Ver Mas <i class="fas fa-arrow-circle-right"></i></a>
                 </div>
-            </div>
+            </div> -->
 
-            <div class="col-lg-3 col-6">
+        <!--     <div class="col-lg-3 col-6">
                 <div class="small-box bg-orange">
                     <div class="inner">
                         <h3 id="conta_producto" style="color: white;">0</h3>
@@ -85,37 +85,9 @@
                     <a href="<?=BASE?>productos/listarproductos" class="small-box-footer">Ver Más <i
                             class="fas fa-arrow-circle-right"></i></a>
                 </div>
-            </div>
+            </div> -->
 
-            <div class="col-lg-3 col-6">
-                <div class="small-box bg-gray">
-                    <div class="inner">
-                        <h3 id="conta_citas">0</h3>
-                        <p id="nombre-citas" style="color: white;"> </p>
-                    </div>
-                    <div class="icon">
-                        <i class="fas fa-microscope"></i>
-                    </div>
-                    <a href="<?=BASE?>inicio/citas" class="small-box-footer">Ver Más <i
-                            class="fas fa-arrow-circle-right"></i></a>
-                </div>
-            </div>
-
-            <div class="col-lg-3 col-6">
-                <div class="small-box bg-purple">
-                    <div class="inner">
-                        <h3 id="conta_img_pendiente"><sup style="font-size: 20px"></sup>0</h3>
-                        <p id="nombre-img_pendiente" style="color: white;"> </p>
-                    </div>
-                    <div class="icon">
-                        <i class="fas fa-tags"></i>
-                    </div>
-                    <a href="<?=BASE?>examenes/imagenes" class="small-box-footer">Ver Más <i
-                            class="fas fa-arrow-circle-right"></i></a>
-                </div>
-            </div>
-
-            <div class="col-lg-3 col-6">
+                   <div class="col-lg-3 col-6">
                 <div class="small-box bg-warning">
                     <div class="inner">
                         <h3 id="total-cuenta-pagar">0</h3>
@@ -129,15 +101,88 @@
                 </div>
             </div>
 
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3 id="conta_citas">0</h3>
+                        <p id="nombre-citas" style="color: white;"> </p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <a href="<?=BASE?>inicio/citas" class="small-box-footer">Ver Más <i
+                            class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3 id="conta_img_pendiente"><sup style="font-size: 20px"></sup>0</h3>
+                        <p id="nombre-img_pendiente" style="color: white;"> </p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <a href="<?=BASE?>examenes/imagenes" class="small-box-footer">Ver Más <i
+                            class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+     
+
         </div>
 
 
         <div class="row">
+        
+
             <div class="col-12 col-md-6 text-center">
                 <div class="mt-3">
                     <div class="card card-dark shadow-lg">
                         <div class="card-header">
-                            <h5>Ventas - Mensuales <b id="mes-ventas"></b> </h5>
+                            <h5>Historial de Citas</h5>
+                        </div>
+                        <div class="card-body">
+                          <!--   <div id="productos-stock"></div> -->
+                              <div class="card-body">
+                <div class="tab-content">
+                    <div class="tab-pane active" id="tab_1">
+                        <div class="div" style="overflow: auto;">
+                            <table id="tabla-pendientes" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5px">#</th>
+                                  
+                                      
+                                        <th>Cedula</th>
+                                        <th>Paciente</th>
+                                        <th>Fecha - Hora Cita</th>
+                                  
+                                        <th>Estado</th>
+                                      
+                                    </tr>
+                                </thead>
+                                <tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+                <div class="col-12 col-md-6 text-center">
+                <div class="mt-3">
+                    <div class="card card-dark shadow-lg">
+                        <div class="card-header">
+                            <h5>Citas - Mensuales <b id="mes-ventas"></b> </h5>
                         </div>
                         <div class="card-body">
                             <div id="ventas-mensuales"></div>
@@ -146,19 +191,6 @@
                 </div>
             </div>
 
-
-            <div class="col-12 col-md-6 text-center">
-                <div class="mt-3">
-                    <div class="card card-dark shadow-lg">
-                        <div class="card-header">
-                            <h5>Stock de Productos Por Categoría</h5>
-                        </div>
-                        <div class="card-body">
-                            <div id="productos-stock"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
  
 
@@ -170,6 +202,19 @@
     </div>
 </div>
 </div>
+
+
+<script src="<?=BASE?>views/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="<?=BASE?>views/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="<?=BASE?>views/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="<?=BASE?>views/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="<?=BASE?>views/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="<?=BASE?>views/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+<script src="<?=BASE?>views/plugins/jszip/jszip.min.js"></script>
+<script src="<?=BASE?>views/plugins/pdfmake/pdfmake.min.js"></script>
+<script src="<?=BASE?>views/plugins/moment/moment.min.js"></script>
+
+
 
 <script src="<?=BASE?>views/plugins/morris/raphael-min.js"></script>
 <script src="<?=BASE?>views/plugins/morris/morris.min.js"></script>

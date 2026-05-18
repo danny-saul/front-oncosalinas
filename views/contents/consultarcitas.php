@@ -1,17 +1,19 @@
 <style>
-    .card-header{
-       /*  background-color:rgb(237, 50, 137); */
-       background-color: rgb(62, 106, 202); ;
+    .card-header {
+        /*  background-color:rgb(237, 50, 137); */
+        background-color: rgb(62, 106, 202);
+        ;
     }
+
     .card-title {
         color: white;
     }
 
-    .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
-    color: #fff;
-    background-color: #9400ff;
-}
-
+    .nav-pills .nav-link.active,
+    .nav-pills .show>.nav-link {
+        color: #fff;
+        background-color: #9400ff;
+    }
 </style>
 
 <div class="content-header">
@@ -32,17 +34,17 @@
 
 <div class="content">
     <div class="container-fluid">
-<!--     <a class="btn btn-success btn-lg"  href="<?=BASE?>inicio/citasatendidas"
+        <!--     <a class="btn btn-success btn-lg"  href="<?= BASE ?>inicio/citasatendidas"
             data-backdrop="static" style=" margin-bottom: 13px" data-keyboard="false"><i class="fa fa-check mr-4"></i>IR A CITAS ATENDIDAS</a>
   -->
-  <!--    <a class="btn btn-info btn-lg"  href="<?=BASE?>inicio/crearCita"
+        <!--    <a class="btn btn-info btn-lg"  href="<?= BASE ?>inicio/crearCita"
             data-backdrop="static" style=" margin-bottom: 13px" data-keyboard="false"><i class="fa fa-check mr-4"></i>CREAR CONSULTAS</a>
  -->
-<!--     <a class="btn btn-info btn-lg"  href="<?=BASE?>gestion/asignarcitas"
+        <!--     <a class="btn btn-info btn-lg"  href="<?= BASE ?>gestion/asignarcitas"
             data-backdrop="static" style=" margin-bottom: 13px" data-keyboard="false"><i class="fa fa-check mr-4"></i>AGENDAR CITAS</a>
  -->
         <div class="card">
-            <div class="card-header card-dark d-flex p-0"  >
+            <div class="card-header card-dark d-flex p-0">
                 <h3 class="card-title p-3 card-dark">Detalle de la Cita Medica</h3>
                 <ul class="nav nav-pills ml-auto p-2">
                     <li class="nav-item"><a class="nav-link active" href="#tab_1" data-toggle="tab">Citas
@@ -51,7 +53,33 @@
                 </ul>
             </div>
 
+           
+
             <div class="card-body">
+
+             <div class="row mb-3" style="margin-right: -570px;" >
+
+                <div class="col-md-3">
+                    <label>Fecha Desde</label>
+                    <input type="date" id="fecha_desde" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label>Fecha Hasta</label>
+                    <input type="date" id="fecha_hasta" class="form-control">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button class="btn btn-primary mr-2" onclick="filtrar()">
+                        Filtrar
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="limpiar()">
+                        Limpiar
+                    </button>
+                </div>
+
+            </div>
                 <div class="tab-content">
                     <div class="tab-pane active" id="tab_1">
                         <div class="div" style="overflow: auto;">
@@ -64,7 +92,8 @@
                                         <th>Cedula</th>
                                         <th>Paciente</th>
                                         <th>Medico</th>
-                                        <th>Especialidad</th> 
+                                        <th>Especialidad</th>
+                                        <th>Servicios</th>
                                         <th>Fecha Cita</th>
                                         <th>Hora Cita</th>
                                         <th>Estado</th>
@@ -86,18 +115,18 @@
 
 
 
-<script src="<?=BASE?>views/plugins/datatables/jquery.dataTables.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
-<script src="<?=BASE?>views/plugins/jszip/jszip.min.js"></script>
-<script src="<?=BASE?>views/plugins/pdfmake/pdfmake.min.js"></script>
-<script src="<?=BASE?>views/plugins/moment/moment.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+<script src="<?= BASE ?>views/plugins/jszip/jszip.min.js"></script>
+<script src="<?= BASE ?>views/plugins/pdfmake/pdfmake.min.js"></script>
+<script src="<?= BASE ?>views/plugins/moment/moment.min.js"></script>
 
-<script src="<?=BASE?>views/plugins/Toast/js/Toast.min.js"></script>
+<script src="<?= BASE ?>views/plugins/Toast/js/Toast.min.js"></script>
 
 <script src="<?= BASE ?>views/dist/js/scripts/peticionJWT.js"></script>
 
-<script src="<?=BASE?>views/dist/js/scripts/consultarcitas.js?ver=1.1.1.3"></script>
+<script src="<?= BASE ?>views/dist/js/scripts/consultarcitas.js?ver=1.1.1.3"></script>

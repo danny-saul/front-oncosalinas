@@ -30,6 +30,8 @@ $(function () {
             let tipo_cobertura_id = $('#nuevo-cobertura option:selected').val();
             let tipo_seguro_id = $('#nuevo-tipo-seguro option:selected').val();
             let usuario = $('#new-usuario').val();
+            let reg_senescyt = $('#nuevo-senescyt').val();
+            let reg_access = $('#nuevo-access').val();
             let responsable = $('#nuevo-responsable').val();
             let password = $('#nuevo-password').val();
             let password2 = $('#nuevo-password2').val();
@@ -39,7 +41,7 @@ $(function () {
             let imagen_cedula = $('#img-cedula')[0].files[0];
             let def1 = (imagen_cedula == undefined) ? 'SINCEDULA.pdf' : imagen_cedula.name; 
             let img_sello = $('#img-sello')[0].files[0];
-            let def2 = (img_sello == undefined) ? 'sello.png' : img_sello.name; 
+            let def2 = (img_sello == undefined) ? 'sello.PNG' : img_sello.name; 
     
             let especialidades_id = $('#nuevo-especialidad option:selected').val();
             let json = {
@@ -68,7 +70,9 @@ $(function () {
                 },
                 doctor: {
                     especialidades_id,
-                    img_sello: def2
+                    img_sello: def2,
+                    reg_access:reg_access,
+                    reg_senescyt:reg_senescyt
 
     
                 },
@@ -225,7 +229,7 @@ $(function () {
             });
         } 
 
-        if (json.doctor.img_sello == 'sello.png') {
+        if (json.doctor.img_sello == 'sello.PNG') {
     
         } else {
             let img_sello = $('#img-sello')[0].files[0];
@@ -362,7 +366,7 @@ $(function () {
         $('#nuevo-rol').change(function () {
             let rol_id = $('#nuevo-rol option:selected').val();
     
-            if (rol_id == '2') {
+            if (rol_id == '2' || rol_id == '7') {
                 $('#dt-especialidad').removeClass('d-none');
                 //$('#datos-representante').addClass('d-none');
             } else

@@ -1172,9 +1172,24 @@ function guardarHistorial() {
     let observacion_examen = $('#emotivo-observacion').val();
     let recomendacion = $('#emotivo-recomendacion').val();
 
+
+
+    let cabeza = $('#emotivo-cabeza').val();
+    let cuello = $('#emotivo-cuello').val();
+    let corazon = $('#emotivo-corazon').val();
+    let pulmones = $('#emotivo-pulmones').val();
+    let extremidades = $('#emotivo-extremidades').val();
+    let pp = $('#emotivo-pp').val();
+    let otros = $('#emotivo-otros').val();
+    let abdomen = $('#emotivo-abdomen').val();
+
     let array4 = [];
     // Asegurarse de declarar la variable antes
     let array5 = [];
+
+    let array6 = [];
+
+        console.log("Valores examen físico:", pp, cuello, cabeza, corazon, extremidades, abdomen, otros, pulmones);
 
     // Verificar que todas las variables tienen valores antes de la condición
     console.log("Valores examen físico:", temperatura, peso, talla, presion_arterial, imc, pulso, frecuencia_respiratoria, observacion_examen, recomendacion, saturacion_oxigeno);
@@ -1199,6 +1214,28 @@ function guardarHistorial() {
 
 
     }
+
+
+     // Verificamos si los campos están vacíos
+    if (cabeza && cuello && pp && otros && corazon && pulmones && extremidades && abdomen) {
+      // Creamos un objeto para almacenar los datos recolectados
+      let exa_fisico = {
+        cabeza: cabeza,
+        cuello: cuello,
+        pp: pp,
+        otros: otros,
+        corazon: corazon,
+        pulmones: pulmones,
+        extremidades: extremidades,
+        abdomen: abdomen,
+
+      };
+      array6.push(exa_fisico);
+
+
+    }
+    console.log("Array de examen físico:", array5);
+
 
 
     if (temperatura && citas && peso && talla && presion_arterial && imc && pulso && frecuencia_respiratoria && observacion_examen && recomendacion && saturacion_oxigeno) {
@@ -1243,6 +1280,7 @@ function guardarHistorial() {
 
       certificados_medicos: array4,
       examen_fisica: array5,
+      exa_fisico: array6
 
 
 
@@ -1956,6 +1994,8 @@ function guardando_producto(json) {
         $('#modal-registrar-producto').modal('hide');
         $('#nuevo-medicamento2').val(' ');
         selectMedicamento();
+        NewselectMedicamento();
+
         toastr["error"](response.mensaje, "Registro de Productos");
 
       } else {
@@ -2425,45 +2465,45 @@ function listar_resumen() {
                         <p>Problema Actual: ${cita.historial_clinico && cita.historial_clinico[0] ? cita.historial_clinico[0].enfermedad_actual : 'No hay historial clínico definido'}</p>
                        <p>Diagnóstico Definitivo:</p>
 ${cita.receta && cita.receta.length > 0 && cita.receta[0].receta_diagnostico ?
-  (() => {
-    const definitivos = cita.receta[0].receta_diagnostico
-      .filter(d => d.tipo_diagnostico_id === 1 && d.estado === "A");
-    return definitivos.length > 0
-      ? `<ul>${definitivos.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
-      : '<p></p>';
-  })()
-: '<p></p>'}
+              (() => {
+                const definitivos = cita.receta[0].receta_diagnostico
+                  .filter(d => d.tipo_diagnostico_id === 1 && d.estado === "A");
+                return definitivos.length > 0
+                  ? `<ul>${definitivos.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
+                  : '<p></p>';
+              })()
+              : '<p></p>'}
 
 ${cita.receta_diagnostico ?
-  (() => {
-    const definitivosExtra = cita.receta_diagnostico
-      .filter(d => d.tipo_diagnostico_id === 1 && d.estado === "A");
-    return definitivosExtra.length > 0
-      ? `<ul>${definitivosExtra.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
-      : '<p></p>';
-  })()
-: '<p></p>'}
+              (() => {
+                const definitivosExtra = cita.receta_diagnostico
+                  .filter(d => d.tipo_diagnostico_id === 1 && d.estado === "A");
+                return definitivosExtra.length > 0
+                  ? `<ul>${definitivosExtra.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
+                  : '<p></p>';
+              })()
+              : '<p></p>'}
 
 <p>Diagnóstico Presuntivo:</p>
 ${cita.receta && cita.receta.length > 0 && cita.receta[0].receta_diagnostico ?
-  (() => {
-    const presuntivos = cita.receta[0].receta_diagnostico
-      .filter(d => d.tipo_diagnostico_id === 2 && d.estado === "A");
-    return presuntivos.length > 0
-      ? `<ul>${presuntivos.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
-      : '<p></p>';
-  })()
-: '<p></p>'}
+              (() => {
+                const presuntivos = cita.receta[0].receta_diagnostico
+                  .filter(d => d.tipo_diagnostico_id === 2 && d.estado === "A");
+                return presuntivos.length > 0
+                  ? `<ul>${presuntivos.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
+                  : '<p></p>';
+              })()
+              : '<p></p>'}
 
 ${cita.receta_diagnostico ?
-  (() => {
-    const presuntivosExtra = cita.receta_diagnostico
-      .filter(d => d.tipo_diagnostico_id === 2 && d.estado === "A");
-    return presuntivosExtra.length > 0
-      ? `<ul>${presuntivosExtra.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
-      : '<p></p>';
-  })()
-: '<p></p>'}
+              (() => {
+                const presuntivosExtra = cita.receta_diagnostico
+                  .filter(d => d.tipo_diagnostico_id === 2 && d.estado === "A");
+                return presuntivosExtra.length > 0
+                  ? `<ul>${presuntivosExtra.map(d => `<li>${d.diagnosticocie10.descripcion}</li>`).join('')}</ul>`
+                  : '<p></p>';
+              })()
+              : '<p></p>'}
 
 
                   <p>Receta:</p>
@@ -2481,29 +2521,29 @@ ${cita.receta_diagnostico ?
 
                     <p>Imágenes:</p>
               ${cita.ordenes && cita.ordenes.length > 0 && cita.ordenes.some(orden => orden.estado === 'A') ?
-                `<ul>${cita.ordenes
-                  .filter(orden => orden.estado === 'A')
-                  .map(orden => `<li>Código: ${orden.tipo_estudio.codigo} - ${orden.tipo_estudio.descripcion}</li>`)
-                  .join('')}</ul>` 
-                : '<p>No hay órdenes de imágenes disponibles en estado </p>'}
+              `<ul>${cita.ordenes
+                .filter(orden => orden.estado === 'A')
+                .map(orden => `<li>Código: ${orden.tipo_estudio.codigo} - ${orden.tipo_estudio.descripcion}</li>`)
+                .join('')}</ul>`
+              : '<p>No hay órdenes de imágenes disponibles en estado </p>'}
 
                                           
        <p>Orden de laboratorio:</p>
 ${cita.ultima_orden_lab && cita.ultima_orden_lab.laboratorio_detalle?.length > 0 ?
-  (() => {
-    const detallesActivos = cita.ultima_orden_lab.laboratorio_detalle
-      .filter(detalle => detalle.estado === "A");
-    return detallesActivos.length > 0
-      ? `<ul>
+              (() => {
+                const detallesActivos = cita.ultima_orden_lab.laboratorio_detalle
+                  .filter(detalle => detalle.estado === "A");
+                return detallesActivos.length > 0
+                  ? `<ul>
           ${detallesActivos.map(detalle => `
             <li>
               Código: ${detalle.tipo_examen.codigo_lab} - ${detalle.tipo_examen.descripcion_lab} - RR: ${detalle.resultado_examen}
             </li>
           `).join('')}
         </ul>`
-      : '<p>No hay detalles activos de la última orden de laboratorio</p>';
-  })()
-: '<p>No hay detalles de la última orden de laboratorio disponibles</p>'}
+                  : '<p>No hay detalles activos de la última orden de laboratorio</p>';
+              })()
+              : '<p>No hay detalles de la última orden de laboratorio disponibles</p>'}
 
 
 
@@ -2689,6 +2729,22 @@ function cargarDatos() {
           console.warn("No hay datos de examen físico disponibles");
         }
 
+
+        if (response.citas.exa_fisico && response.citas.exa_fisico.length > 0) {
+          let exaf = response.citas.exa_fisico[0];
+
+          $('#emotivo-cabeza').val(exaf.cabeza ?? "");
+          $('#emotivo-cuello').val(exaf.cuello ?? "");
+          $('#emotivo-corazon').val(exaf.corazon ?? "");
+          $('#emotivo-pulmones').val(exaf.pulmones ?? "");
+          $('#emotivo-extremidades').val(exaf.extremidades ?? "");
+          $('#emotivo-pp').val(exaf.pp ?? "");
+          $('#emotivo-otros').val(exaf.otros ?? "");
+          $('#emotivo-abdomen').val(exaf.abdomen ?? "");
+        } else {
+          console.warn("No hay datos de examen físico disponibles");
+
+        }
 
         /*       $('#edia-descanso').val(response.citas.certificados_medicos[0].dia_descanso);
               $('#eactividad-laboral').val(response.citas.certificados_medicos[0].actividad_laboral);
@@ -3608,7 +3664,7 @@ function guardando_edicionreceta(json) {
           icon: 'success'
         })
         datatableRecetaeditar22();
-
+        limpiarCamposmedic();
 
 
 
@@ -4597,6 +4653,7 @@ function guardarNuevoOrdenEdicion() {
   $('#btn-guardar-orden').click(function () {
 
     let tipo_estudio_id = $('#nuevo-imagen option:selected').val();
+    let paciente_id = $('#paciente-id').val();
     let citas_id = localStorage.getItem('citas_id');
     let doctor_id = JSON.parse(localStorage.getItem('sesion-2'));
     console.log(doctor_id);
@@ -4620,6 +4677,7 @@ function guardarNuevoOrdenEdicion() {
 
           citas_id: parseInt(citas_id),
           doctor_id: parseInt(doctor_id),
+          paciente_id: parseInt(paciente_id),
           tipo_estudio_id: parseInt(tipo_estudio_id),
           resumen: resumen,
           justificacion: justificacion,
@@ -7143,4 +7201,27 @@ function guardarCodigo_receta() {
       // console.log('Petición realizada');
     }
   });
+}
+
+
+function limpiarCamposmedic() {
+
+  // ============================
+  // INPUTS
+  // ============================
+
+ 
+  $('#nuevo-cantidad').val('');
+  $('#duracion').val('');
+  $('#obs').val('');
+
+  // ============================
+  // SELECTS
+  // ============================
+
+  $('#nuevo-medicamento').val('0').trigger('change');
+  $('#dosis').val('0').trigger('change');
+  $('#frecuencia').val('0').trigger('change');
+  $('#via').val('0').trigger('change');
+
 }

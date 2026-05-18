@@ -291,7 +291,7 @@ function cargarHorariosDoctorFull() {
                         const ahora = new Date();
                         const fechaInicio = new Date(selectInfo.start);
 
-                        // 1. Bloquear días anteriores completos
+     /*                    // 1. Bloquear días anteriores completos
                         const hoySinHora = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
                         const fechaInicioSinHora = new Date(fechaInicio.getFullYear(), fechaInicio.getMonth(), fechaInicio.getDate());
 
@@ -303,7 +303,7 @@ function cargarHorariosDoctorFull() {
                         const esHoy = hoySinHora.getTime() === fechaInicioSinHora.getTime();
                         if (esHoy && fechaInicio < ahora) {
                             return false; // bloquea horas pasadas hoy
-                        }
+                        } */
 
                         // 3. Validar que esté dentro del horario del médico
                         const diaSemana = fechaInicio.getDay();

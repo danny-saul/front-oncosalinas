@@ -43,7 +43,8 @@
                                         <th>Medico</th>  
                                         <th>Laboratorio</th>
                                         <th>Imagenes</th>
-                                        <th style="width: 5px;">Impr.</th>
+                                        <th>Form 002.</th>
+                                        <th>Impr.</th>
                                     </tr>
                                 </thead>
                                 <tbody>

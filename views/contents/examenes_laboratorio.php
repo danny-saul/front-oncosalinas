@@ -110,7 +110,7 @@
                                     <input type="hidden" id="e-lateralidad">
                                     <br>
 
-                <!--                     <label for="">Justificacion</label>
+                                    <!--                     <label for="">Justificacion</label>
                                     <input id="e-justificacion" type="text" readonly name="justificacion"
                                         class="form-control" required>
 
@@ -121,7 +121,7 @@
                                 </div>
 
 
-                    
+
 
 
                                 <div class="row">
@@ -152,23 +152,23 @@
 
 
                                 <div class="card-footer">
-                                        INFORME Y CONCLUSIONES
-                                        <div class="row">
-                                            <div class="col-12 col-md-6 form-group">
+                                    INFORME Y CONCLUSIONES
+                                    <div class="row">
+                                        <div class="col-12 col-md-6 form-group">
 
 
-                                                <label for="">Informe</label>
-                                                <textarea id="e-informe" disabled type="text" rows="5" name="informe"
-                                                    class="form-control"></textarea>
-                                            </div>
-                                            <div class="col-12 col-md-6 form-group">
-                                                <label for="">Conclusiones</label>
-                                                <textarea id="e-conclusion" disabled type="text" rows="5" name="conclusion"
-                                                    class="form-control"></textarea>
-                                            </div>
-
+                                            <label for="">Informe</label>
+                                            <textarea id="e-informe" disabled type="text" rows="5" name="informe"
+                                                class="form-control"></textarea>
                                         </div>
+                                        <div class="col-12 col-md-6 form-group">
+                                            <label for="">Conclusiones</label>
+                                            <textarea id="e-conclusion" disabled type="text" rows="5" name="conclusion"
+                                                class="form-control"></textarea>
+                                        </div>
+
                                     </div>
+                                </div>
 
 
                             </div>
@@ -205,6 +205,14 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="progress mt-2" style="height:20px; display:none;" id="barra-container">
+                                <div id="barra-progreso"
+                                    class="progress-bar progress-bar-striped progress-bar-animated"
+                                    style="width:0%">
+                                    0%
                                 </div>
                             </div>
 
@@ -251,7 +259,7 @@
                     <div class="form-group">
                         <label for="">Ingrese Resultado</label>
                         <input id="editar-resultado" class="form-control">
-                     
+
 
                     </div>
 
@@ -275,18 +283,18 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
-<script src="<?=BASE?>views/plugins/datatables/jquery.dataTables.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
-<script src="<?=BASE?>views/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
-<script src="<?=BASE?>views/plugins/jszip/jszip.min.js"></script>
-<script src="<?=BASE?>views/plugins/pdfmake/pdfmake.min.js"></script>
-<script src="<?=BASE?>views/plugins/moment/moment.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="<?= BASE ?>views/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+<script src="<?= BASE ?>views/plugins/jszip/jszip.min.js"></script>
+<script src="<?= BASE ?>views/plugins/pdfmake/pdfmake.min.js"></script>
+<script src="<?= BASE ?>views/plugins/moment/moment.min.js"></script>
 
-<script src="<?=BASE?>views/plugins/Toast/js/Toast.min.js"></script>
+<script src="<?= BASE ?>views/plugins/Toast/js/Toast.min.js"></script>
 
 <script src="<?= BASE ?>views/dist/js/scripts/peticionJWT.js"></script>
 
-<script src="<?=BASE?>views/dist/js/scripts/examenes_laboratorio.js?ver=1.1.1.4"></script>
+<script src="<?= BASE ?>views/dist/js/scripts/examenes_laboratorio.js?ver=1.1.1.4"></script>

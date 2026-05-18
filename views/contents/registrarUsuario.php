@@ -41,13 +41,13 @@
                                                 <div class="row">
                                                     <div class="col-12 col-md-6">
                                                         <div class="form-group row">
-                                                            <div class="col-12">
+                                                            <div class="col-12 d-none">
                                                                 <div class="custom-control custom-checkbox mb-3">
                                                                     <input class="custom-control-input" type="checkbox"
                                                                         id="no-validar">
                                                                     <label for="no-validar"
                                                                         class="custom-control-label">Pasaporte
-                                                                        </label>
+                                                                    </label>
                                                                 </div>
                                                             </div>
 
@@ -55,11 +55,11 @@
                                                                 class="col-sm-4 col-form-label">Cédula</label>
                                                             <div class="col-sm-8">
                                                                 <input type="text"
-                                                                    class="form-control form-control-sm  solo-numeros"
+                                                                    class="form-control form-control-sm "
                                                                     placeholder="09123456789" maxlength="10"
-                                                                    minlength="10" id="nuevo-cedula" name="cedula"
+                                                                    minlength="7" id="nuevo-cedula" name="cedula"
                                                                     required>
-                                                                    
+
                                                             </div>
 
                                                             <label for="persona-nombres"
@@ -82,13 +82,14 @@
                                                         </div>
 
                                                         <div class="form-group row">
-                                                            <label for="cedula"
-                                                                class="col-sm-4 col-form-label">Telefono Convencional</label>
+                                                            <label for="cedula" class="col-sm-4 col-form-label">Telefono
+                                                                Convencional</label>
                                                             <div class="col-sm-8">
                                                                 <input type="text"
                                                                     class="form-control form-control-sm  solo-numeros"
-                                                                    placeholder="04 2799550" maxlength="10"
-                                                                    minlength="7" id="nuevo-telefono" required>
+                                                                    value="040000000" placeholder="04 2799550" disabled
+                                                                    maxlength="10" minlength="7" id="nuevo-telefono"
+                                                                    required>
                                                             </div>
 
                                                             <label for="cedula"
@@ -100,8 +101,7 @@
                                                                     minlength="10" id="nuevo-celular" required>
                                                             </div>
 
-                                                            <label
-                                                                class="col-sm-4 col-form-label">Genero</label>
+                                                            <label class="col-sm-4 col-form-label">Genero</label>
                                                             <div class="col-sm-8">
                                                                 <select class="form-control form-control-sm"
                                                                     id="nuevo-genero" required>
@@ -166,7 +166,8 @@
                                                                 class="col-sm-4 col-form-label">Confirmar Contraseña
                                                             </label>
                                                             <div class="col-sm-8">
-                                                                <input type="password" class="form-control form-control-sm "
+                                                                <input type="password"
+                                                                    class="form-control form-control-sm "
                                                                     id="nuevo-password2" required>
                                                             </div>
 
@@ -179,29 +180,31 @@
                                                         <div class="form-group row">
                                                             <div class="col-12">
                                                                 <div class="custom-control custom-checkbox mb-3">
-                                                                    
+
                                                                 </div>
                                                             </div>
 
                                                             <label for="fnacimiento"
-                                                                class="col-sm-4 col-form-label">Fecha de Nacimiento</label>
+                                                                class="col-sm-4 col-form-label">Fecha de
+                                                                Nacimiento</label>
                                                             <div class="col-sm-8">
-                                                                <input type="date"  
-                                                                    class="form-control form-control-sm"
+                                                                <input type="date" class="form-control form-control-sm"
                                                                     placeholder="09123456789" maxlength="10"
                                                                     minlength="10" id="nuevo-fecha" name="cedula"
                                                                     required>
-                                                                    
+
                                                             </div>
 
                                                             <label for="persona-nombres"
                                                                 class="col-sm-4 col-form-label">Tipo de Seguro</label>
                                                             <div class="col-sm-8">
                                                                 <select class="form-control form-control-sm"
-                                                                    id="nuevo-tipo-seguro" required>
-                                                                    <option value="16">Seleccione el Tipo de Seguro</option>
+                                                                    id="nuevo-tipo-seguro" disabled>
+                                                                    <option value="16">Seleccione el Tipo de Seguro
+                                                                    </option>
                                                                     <option value="1">General</option>
-                                                                    <option value="2">Hijos dependiente menor 18 años</option>
+                                                                    <option value="2">Hijos dependiente menor 18 años
+                                                                    </option>
                                                                     <option value="3">Conyugue</option>
                                                                     <option value="4">Campesino Familiar</option>
                                                                     <option value="5">Campesino Jefe Familia</option>
@@ -221,43 +224,38 @@
                                                             </div>
 
 
-                                                            <label for=""
-                                                                class="col-sm-4 col-form-label"></label>
+                                                            <label for="" class="col-sm-4 col-form-label"></label>
                                                             <div class="col-sm-8">
-                                                               
+
                                                             </div>
-                                                            <label for=""
-                                                                class="col-sm-4 col-form-label"></label>
+                                                            <label for="" class="col-sm-4 col-form-label"></label>
                                                             <div class="col-sm-8">
-                                                               
+
                                                             </div>
-                                                            <label for=""
-                                                                class="col-sm-4 col-form-label"></label>
+                                                            <label for="" class="col-sm-4 col-form-label"></label>
                                                             <div class="col-sm-8">
-                                                               
+
                                                             </div>
-                                                            <label for=""
-                                                                class="col-sm-4 col-form-label"></label>
+                                                            <label for="" class="col-sm-4 col-form-label"></label>
                                                             <div class="col-sm-8">
-                                                               
+
                                                             </div>
-                                                            <label for=""
-                                                                class="col-sm-4 col-form-label"></label>
+                                                            <label for="" class="col-sm-4 col-form-label"></label>
                                                             <div class="col-sm-8">
-                                                               
+
                                                             </div>
-                                                           
+
                                                         </div>
 
                                                         <div class="form-group row">
-                                                           
+
 
                                                             <label for="persona-nombres"
                                                                 class="col-sm-4 col-form-label">Operadora</label>
                                                             <div class="col-sm-8">
                                                                 <select class="form-control form-control-sm"
-                                                                    id="nuevo-operadora" required>
-                                                                    <option value="1">Seleccione la Operadora</option>
+                                                                    id="nuevo-operadora" disabled>
+                                                                    <option value="4">Seleccione la Operadora</option>
                                                                     <option value="1">Claro</option>
                                                                     <option value="2">Movistar</option>
                                                                     <option value="3">CNT</option>
@@ -268,16 +266,17 @@
 
 
 
-                                                           
+
                                                         </div>
                                                         <div class="form-group row">
 
 
                                                             <label for="persona-nombres"
-                                                                class="col-sm-4 col-form-label">Tipo de Cobertura</label>
+                                                                class="col-sm-4 col-form-label">Tipo de
+                                                                Cobertura</label>
                                                             <div class="col-sm-8">
                                                                 <select class="form-control form-control-sm"
-                                                                id="nuevo-cobertura" required>
+                                                                    id="nuevo-cobertura" disabled>
                                                                     <option value="5">Seleccione la Cobertura</option>
                                                                     <option value="1">IESS</option>
                                                                     <option value="2">MSP</option>
@@ -289,34 +288,56 @@
                                                             </div>
 
                                                             <label for="persona-nombres"
-                                                                class="col-sm-4 col-form-label">Responsable del Paciente</label>
+                                                                class="col-sm-4 col-form-label">Responsable del
+                                                                Paciente</label>
                                                             <div class="col-sm-8">
                                                                 <input type="text" value="Voluntario"
                                                                     class="form-control form-control-sm  danger  solo-texto"
                                                                     maxlength="150" minlength="4" id="nuevo-responsable"
-                                                                    name="nombres" required>
+                                                                    name="nombres" disabled>
                                                             </div>
 
-                                                          
-                                                                <div class="row col-md-12 d-none" id="dt-especialidad">
 
-                                                              
+                                                            <div class="row col-md-12 d-none" id="dt-especialidad">
+
+
                                                                 <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label ">Especialidad</label>
                                                                 <div class="col-sm-8">
                                                                     <select class="form-control form-control-sm"
                                                                         id="nuevo-especialidad" required>
-    
+
                                                                     </select>
                                                                 </div>
-                                                                </div> 
-                                                          
-                                                        
+
+                                                                <label for="persona-nombres"
+                                                                    class="col-sm-4 col-form-label">Registro Senescyt
+                                                                    </label>
+                                                                <div class="col-sm-8">
+                                                                    <input type="text" 
+                                                                        class="form-control form-control-sm  danger  solo-texto"
+                                                                        maxlength="150" minlength="4"
+                                                                        id="nuevo-senescyt" name="nombres" >
+                                                                </div>
+
+                                                                <label for="persona-nombres"
+                                                                    class="col-sm-4 col-form-label">Registro Access
+                                                                    </label>
+                                                                 <div class="col-sm-8">
+                                                                    <input type="text" 
+                                                                        class="form-control form-control-sm  danger  solo-texto"
+                                                                        maxlength="150" minlength="4"
+                                                                        id="nuevo-access" name="nombres" >
+                                                                </div>
+
+                                                            </div>
 
 
-                                                        
+
+
+
                                                         </div>
-                                                       
+
 
 
                                                     </div>
@@ -396,7 +417,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                
+
 
                                                 </div>
 
@@ -419,7 +440,7 @@
                                                                 <div class="input-group">
                                                                     <div class="custom-file">
                                                                         <input type="file" name="img" id="img-sello"
-                                                                            class="custom-file-input"  accept="image/*">
+                                                                            class="custom-file-input" accept="image/*">
                                                                         <label class="custom-file-label"
                                                                             for="exampleInputFile">Subir
                                                                             Archivo</label>
@@ -470,11 +491,11 @@
         </div>
 
 
-     
+
     </div>
 </div>
 </div>
- 
+
 
 <script src="<?= BASE ?>views/dist/js/scripts/peticionJWT.js"></script>
 

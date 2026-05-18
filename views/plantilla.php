@@ -7,10 +7,10 @@ require_once 'conf/controller.php';
 require_once 'views/layouts/header.php';
 
 if(count($_GET) == 0){
-    require_once 'views/pages/loginv2.php';
+    require_once 'views/pages/loginv3.php';
 }else
 if(isset($_GET['url']) && $_GET['url'] == 'login'){
-    require_once 'views/pages/loginv2.php';
+    require_once 'views/pages/loginv3.php';
 }else
 if(isset($_GET['url']) && $_GET['url'] == 'registrarCliente'){
     require_once 'views/pages/registrarCliente.php';

@@ -164,3 +164,115 @@ function imprimir() {
     });
   }
   
+
+
+/*   function generarxml(id){
+   peticionJWT({
+        url: urlServidor + 'facturacion/facturar/' + id, // Asegúrate de cambiar la ruta
+        type: 'GET',
+        dataType: 'json',
+        beforeSend: function(xhr) {
+            let token = localStorage.getItem('token');
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+        },
+        success: function(response) {
+        
+            if (response.status) {
+  
+              Swal.fire({
+                title: "Citas Medicas",
+                text: 'Se ha cancelado la cita medica',
+                icon: 'success'
+            })
+  
+            dt_listarmedicoxid2();
+              
+            }
+        },
+        error: function(jqXHR, status, error) {
+            console.log('Disculpe, existió un problema');
+        }
+    });
+} */
+
+    function generarxml(id) {
+  peticionJWT({
+    url: urlServidor + 'facturacion/facturar/' + id,
+    type: 'GET',
+    dataType: 'json',
+    beforeSend: function(xhr) {
+      let token = localStorage.getItem('token');
+      if (token) {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+      }
+    },
+    success: function(response) {
+      console.log(response);
+
+      if (response.mensaje) {
+        Swal.fire({
+          title: "Factura Electrónica",
+          text: response.mensaje + "\nClave de acceso: " + response.clave_acceso,
+          icon: 'success'
+        });
+
+        // Si quieres ver la respuesta SRI completa:
+        console.log("Respuesta SRI:", response.respuesta_sri);
+
+      } else if (response.error) {
+        Swal.fire({
+          title: "Error",
+          text: response.error,
+          icon: 'error'
+        });
+      }
+    },
+    error: function(jqXHR, status, error) {
+      console.log('Disculpe, existió un problema');
+    }
+  });
+}
+
+
+  function firmarxml(clave_acceso) {
+
+    alert(clave_acceso);
+
+ /*  peticionJWT({
+    url: urlServidor + 'facturacion/facturar/' + id,
+    type: 'GET',
+    dataType: 'json',
+    beforeSend: function(xhr) {
+      let token = localStorage.getItem('token');
+      if (token) {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+      }
+    },
+    success: function(response) {
+      console.log(response);
+
+      if (response.mensaje) {
+        Swal.fire({
+          title: "Factura Electrónica",
+          text: response.mensaje + "\nClave de acceso: " + response.clave_acceso,
+          icon: 'success'
+        });
+
+        // Si quieres ver la respuesta SRI completa:
+        console.log("Respuesta SRI:", response.respuesta_sri);
+
+      } else if (response.error) {
+        Swal.fire({
+          title: "Error",
+          text: response.error,
+          icon: 'error'
+        });
+      }
+    },
+    error: function(jqXHR, status, error) {
+      console.log('Disculpe, existió un problema');
+    }
+  }); */
+}

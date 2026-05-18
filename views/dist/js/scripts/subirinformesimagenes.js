@@ -12,17 +12,17 @@ function _init() {
     cargarMedico();
 }
 
- 
 
 
-    function cargarMedico(){
-        let usuario = JSON.parse(localStorage.getItem('sesion'));
-        let nombres = usuario.persona.nombre + ' ' + usuario.persona.apellido;
-        $('#estudio-imagenologo').text(nombres);
 
-          let medico_id = JSON.parse(localStorage.getItem('sesion-2'));
-          console.log(medico_id);
-    }
+function cargarMedico() {
+    let usuario = JSON.parse(localStorage.getItem('sesion'));
+    let nombres = usuario.persona.nombre + ' ' + usuario.persona.apellido;
+    $('#estudio-imagenologo').text(nombres);
+
+    let medico_id = JSON.parse(localStorage.getItem('sesion-2'));
+    console.log(medico_id);
+}
 
 
 function cargarOrden() {
@@ -46,14 +46,14 @@ function cargarOrden() {
                 $('#e-justificacion').val(response.orden.justificacion);//usuario_id
                 $('#e-resumen').val(response.orden.resumen);//persona_id
                 $('#e-orden-id').val(response.orden.id);//rol_id
-                $('#e-citas-id').val(response.orden.citas.id);//nombre_usuario
-                $('#e-doctor-id').val(response.orden.citas.doctor.id);//correo_usuario
+                //  $('#e-citas-id').val(response.orden.citas.id);//nombre_usuario
+                $('#e-doctor-id').val(response.orden.doctor.id);//correo_usuario
                 $('#e-tipoestudio-id').val(response.orden.tipo_estudio.id);
                 $('#e-estadoorden').val(response.orden.estado_orden.id);
                 $('#e-lateralidad').val(response.orden.lateralidad_id);
                 $('#estudio-imagen').text(response.orden.tipo_estudio.codigo + ' ' + response.orden.tipo_estudio.descripcion);
-      /*           $('#estudio-imagenologo').text(response.orden.doctor.persona.nombre + ' ' + response.orden.doctor.persona.apellido); */
-                $('#estudio-doctor').text(response.orden.citas.doctor.persona.nombre + ' ' + response.orden.citas.doctor.persona.apellido);
+                $('#estudio-paciente').text(response.orden.paciente.persona.nombre + ' ' + response.orden.paciente.persona.apellido);
+                $('#estudio-doctor').text(response.orden.doctor.persona.nombre + ' ' + response.orden.doctor.persona.apellido);
 
 
             }
@@ -69,7 +69,7 @@ function cargarOrden() {
 }
 
 
-function editandoOrdenModal() {
+/* function editandoOrdenModal() {
     $('#btn-update').click(function () {
 
         let id = $('#e-orden-id').val();
@@ -132,8 +132,7 @@ function editandoOrdenModal() {
                 }
             },
             success: function (response) {
-                /*  console.log(response); */
-
+                
 
                 if (response.status) {
                     Swal.fire({
@@ -144,7 +143,7 @@ function editandoOrdenModal() {
 
 
                     $('#modal-editar-orden').modal('hide');
-                    location.href = urlCliente + 'examenes/imagenes';
+                  //  location.href = urlCliente + 'examenes/imagenes';
 
                 } else {
                     Swal.fire({
@@ -210,8 +209,189 @@ function editandoOrdenModal() {
 
 
 
-}
+} 
+ */
 
+
+function editandoOrdenModal() {
+
+    $('#btn-update').off('click').on('click', function () {
+
+        let btn = $(this);
+        btn.prop('disabled', true);
+
+        let id = $('#e-orden-id').val();
+        let doctor_id = JSON.parse(localStorage.getItem('sesion-2'));
+        let justificacion = $('#e-justificacion').val();
+        let resumen = $('#e-resumen').val();
+        let informe = $('#e-informe').val();
+        let conclusion = $('#e-conclusion').val();
+        let documento = $('#img-estudio')[0].files[0];
+        let def1 = (documento == undefined) ? 'documento.pdf' : documento.name;
+
+        let array2 = [];
+        let body2 = $('#tabla-diagnostico1 tr');
+
+        if (body2.length > 0) {
+            for (let j = 0; j < body2.length; j++) {
+                let td2 = body2[j].children;
+                console.log(td2);
+                let diagnosticocie10_id = td2[3].innerText;
+
+
+                let object2 = {
+                    diagnosticocie10_id: diagnosticocie10_id,
+
+                }
+                array2.push(object2);
+            }
+
+        }
+
+
+
+        let json = {
+            orden: {
+                id,
+                doctor_id,
+                justificacion,
+                resumen,
+                informe,
+                conclusion,
+                documento: def1
+            },
+            ordenes_diagnosticos: array2,
+        };
+
+        // =====================
+        // 1️⃣ PRIMERA PETICIÓN
+        // =====================
+        peticionJWT({
+            url: urlServidor + 'ordenes/editar',
+            type: 'POST',
+            data: { data: JSON.stringify(json) },
+            dataType: 'json',
+            beforeSend: function (xhr) {
+                let token = localStorage.getItem('token');
+                if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            },
+            success: function (response) {
+
+                if (!response.status) {
+                    btn.prop('disabled', false);
+                    Swal.fire('Error', response.mensaje, 'error');
+                    return;
+                }
+
+                // 🔥 SI NO HAY PDF → TERMINAMOS
+                if (!documento) {
+                    btn.prop('disabled', false);
+                    /*    Swal.fire('Correcto', 'Guardado correctamente', 'success');
+                       $('#modal-editar-orden').modal('hide'); */
+
+                    Swal.fire({
+                        title: 'Correcto',
+                        text: 'Guardado correctamente',
+                        icon: 'success'
+                    }).then(() => {
+                        location.href = urlCliente + 'examenes/imagenes';
+                    });
+                    return;
+                }
+
+                // =====================
+                // 2️⃣ SEGUNDA PETICIÓN (PDF)
+                // =====================
+                let formData = new FormData();
+                formData.append('fichero', documento);
+
+                $('#barra-container').show();
+
+                peticionJWT({
+                    url: urlServidor + 'ordenes/subirestudio',
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    dataType: 'json',
+
+                    beforeSend: function (xhr) {
+                        let token = localStorage.getItem('token');
+                        if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+                    },
+
+                    xhr: function () {
+                        let xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function (evt) {
+                            if (evt.lengthComputable) {
+                                let percent = Math.round((evt.loaded / evt.total) * 100);
+                                $('#barra-progreso')
+                                    .css('width', percent + '%')
+                                    .text(percent + '%');
+                            }
+                        }, false);
+                        return xhr;
+                    },
+
+                    success: function (responseImg) {
+
+                        btn.prop('disabled', false);
+
+                        if (responseImg.status) {
+
+                            $('#barra-progreso')
+                                .removeClass('progress-bar-animated')
+                                .addClass('bg-success')
+                                .text('Completado ✔');
+
+                            /*  Swal.fire('Correcto', 'Orden y PDF guardados', 'success');
+  
+                                setTimeout(() => {
+                                   $('#modal-editar-orden').modal('hide');
+                                   $('#barra-container').hide();
+                                   $('#barra-progreso')
+                                       .css('width', '0%')
+                                       .removeClass('bg-success')
+                                       .addClass('progress-bar-animated')
+                                       .text('0%');
+                               }, 1000); */
+
+                            Swal.fire({
+                                title: 'Correcto',
+                                text: 'Orden y PDF guardados',
+                                icon: 'success',
+                                confirmButtonText: 'OK'
+                            }).then(() => {
+
+                                $('#modal-editar-orden').modal('hide');
+                                $('#barra-container').hide();
+
+                                location.href = urlCliente + 'examenes/imagenes';
+
+                            });
+
+                        } else {
+                            Swal.fire('Error', 'No se pudo subir el PDF', 'error');
+                        }
+                    },
+
+                    error: function () {
+                        btn.prop('disabled', false);
+                        Swal.fire('Error', 'Falló la subida del PDF', 'error');
+                    }
+                });
+
+            },
+
+            error: function () {
+                btn.prop('disabled', false);
+                Swal.fire('Error', 'Falló al guardar la orden', 'error');
+            }
+        });
+
+    });
+
+}
 
 function cargarDiagnostico() {
 

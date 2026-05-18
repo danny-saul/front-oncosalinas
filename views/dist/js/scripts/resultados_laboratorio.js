@@ -10,15 +10,15 @@ function _init() {
 
 function dt_listarresultadosxmedico2() {
 
-    let medico_id = JSON.parse(localStorage.getItem('sesion-2'));
-
-    let token = localStorage.getItem('token');
+   /*  let medico_id = JSON.parse(localStorage.getItem('sesion-2'));
+ */
+   /*  let token = localStorage.getItem('token');
 
     if (!token) {
         window.location = urlCliente + 'login';
         return;
     }
-
+ */
 
 
     tabla = $('#tabla-resultados').DataTable({
@@ -28,7 +28,7 @@ function dt_listarresultadosxmedico2() {
         "aServerSide": true,//Paginación y filtrado realizados por el servidor
         "ajax":
         {
-            url: urlServidor + 'examenes_laboratorio/listarresultadosconcluidos/' + medico_id,
+            url: urlServidor + 'examenes_laboratorio/listarresultadosconcluidosgeneral/' ,
             type: "get",
             dataType: "json",
             beforeSend: function (xhr) {

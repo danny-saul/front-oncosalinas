@@ -12,29 +12,29 @@
                     </a>
                 </li>
                 <!-- Home link -->
-                <li class="nav-item d-none d-sm-inline-block">
+           <!--      <li class="nav-item d-none d-sm-inline-block">
                     <a href="<?= BASE ?>gestion/asignarcitas" class="nav-link" style="color: #333;">
                         Agendar Citas
                     </a>
-                </li>
+                </li> -->
                 <!-- Contact link -->
-                <li class="nav-item d-none d-sm-inline-block">
+             <!--    <li class="nav-item d-none d-sm-inline-block">
                     <a href="<?= BASE ?>inicio/citas" class="nav-link" style="color: #333;">
                         Atender Citas
                     </a>
-                </li>
+                </li> -->
 
-                <li class="nav-item d-none d-sm-inline-block">
+              <!--   <li class="nav-item d-none d-sm-inline-block">
                     <a href="<?= BASE ?>gestion/registrarpacientes" class="nav-link" style="color: #333;">
                         Registrar Pacientes
                     </a>
-                </li>
+                </li> -->
 
-                <li class="nav-item d-none d-sm-inline-block">
+              <!--   <li class="nav-item d-none d-sm-inline-block">
                     <a href="<?= BASE ?>inicio/citasatendidas" class="nav-link" style="color: #333;">
                         Citas Atendidas
                     </a>
-                </li>
+                </li> -->
 
              <!--    <li class="nav-item d-none d-sm-inline-block">
                     <span class="nav-link text-danger font-weight-bold" style="color: red;">
@@ -79,6 +79,13 @@
                                 </div>
                             </div>
                         </a>
+
+                          <a role="button" href="<?=BASE?>gestion/cambiarpassword"  class="dropdown-item dropdown-footer"
+                            style="color: #003066;">
+                            <i class="fas fa-pencil-alt mr-2"></i>Cambiar contraseña 
+                        </a>
+
+
                         <a role="button" id="sesion-logout" class="dropdown-item dropdown-footer"
                             style="color: #dc3545;">
                             <i class="fas fa-sign-out-alt mr-2"></i>Cerrar Sesión
@@ -100,10 +107,10 @@
         }
 
         /* Efecto hover sobre los items del menú */
-        .nav-item:hover {
+      /*   .nav-item:hover {
             background-color: #f4f6f9;
             transition: background-color 0.2s ease;
-        }
+        } */
 
         .nav-link {
             transition: color 0.2s ease;
@@ -137,25 +144,4 @@
 
 
 
-        <script>
-        function actualizarContadorDesdeBaseJS() {
-            const fechaVencimiento = new Date(FechaVencimientoSistema).getTime();
-            const ahora = new Date().getTime();
-            const tiempoRestante = fechaVencimiento - ahora;
-
-            if (tiempoRestante <= 0) {
-                document.getElementById("contador-suscripcion").innerText = "00:00:00";
-                return;
-            }
-
-            const dias = Math.floor(tiempoRestante / (1000 * 60 * 60 * 24));
-            const horas = Math.floor((tiempoRestante % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutos = Math.floor((tiempoRestante % (1000 * 60 * 60)) / (1000 * 60));
-            const segundos = Math.floor((tiempoRestante % (1000 * 60)) / 1000);
-
-            document.getElementById("contador-suscripcion").innerText =
-                `${dias} dias ${horas} horas ${minutos} minutos ${segundos} segundos`;
-        }
-
-        setInterval(actualizarContadorDesdeBaseJS, 1000);
-        </script>
+ 

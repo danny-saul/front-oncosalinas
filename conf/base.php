@@ -1,7 +1,7 @@
 <?php
 
-define('SERVIDOR', 'http://192.168.1.20:8000/api/');
-define('BASE', 'http://192.168.1.20:8080/oncosalinas/web/');
+define('SERVIDOR', 'http://192.168.100.25:8000/api/');
+define('BASE', 'http://192.168.100.25:8080/oncosalinas/web/');
 
 
 define('APLICACION' , 'G.R.A.C');

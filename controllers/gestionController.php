@@ -146,6 +146,19 @@ class GestionController
         } 
     }
 
+       public function listarmedico()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+      //  include_once 'views/contents/consultarcitas.php';
+      include_once 'views/contents/gestionmedico.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+
 
     public function atenderCitas3()
     {
@@ -160,6 +173,49 @@ class GestionController
         } 
     }
     
+
+
+     public function cambiarpassword()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+      //  include_once 'views/contents/consultarcitas.php';
+      include_once 'views/contents/cambiarpassword.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+
+
+
+        public function signosvitales()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+      //  include_once 'views/contents/consultarcitas.php';
+      include_once 'views/contents/signosvitales.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+
+        public function ingresarsignos()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+      //  include_once 'views/contents/consultarcitas.php';
+      include_once 'views/contents/ingresarSignos.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+     
      
 }
 

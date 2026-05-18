@@ -3,7 +3,8 @@ var tabla;
 _init();
 function _init() {
     dt_listarmedicoxid();
-    //imprimir();
+    filtrar();
+    limpiar();
 }
 function dt_listarmedicoxid() {
     let medico_id = JSON.parse(localStorage.getItem('sesion-2'));
@@ -23,16 +24,15 @@ function dt_listarmedicoxid() {
             url: urlServidor + 'citas/listardatatablexmedico/' + medico_id,
             type: "GET",
             dataType: "json",
+            dataSrc: "aaData", // 🔥 importante
+
+            data: function (d) {
+                d.fecha_desde = $('#fecha_desde').val();
+                d.fecha_hasta = $('#fecha_hasta').val();
+            },
+
             beforeSend: function (xhr) {
                 xhr.setRequestHeader('Authorization', 'Bearer ' + token);
-            },
-            error: function (jqXHR) {
-                if (jqXHR.status === 401) {
-                    localStorage.removeItem('token');
-                    window.location = urlCliente + 'login';
-                } else {
-                    console.log('Error AJAX:', jqXHR.status, jqXHR.responseText);
-                }
             }
         },
         destroy: true,
@@ -122,7 +122,7 @@ function dt_listarmedicoxid2() {
 function atender(id, paciente_id) {
     // Guardar el id de la cita en el localStorage
     localStorage.setItem('citas_id', id);
-    
+
     // Guardar el id del paciente en el localStorage
     localStorage.setItem('paciente_id', paciente_id);
 
@@ -132,8 +132,8 @@ function atender(id, paciente_id) {
     location.href = urlCliente + 'gestion/atendercitas3';
 }
 
- 
-function cancelar_cita(id){
+
+function cancelar_cita(id) {
 
     Swal.fire({
         title: '¿Estás seguro?',
@@ -148,37 +148,49 @@ function cancelar_cita(id){
         if (result.isConfirmed) {
             cambiar_estado_cancelarcita(id);
         }
-});
+    });
 }
 
 
-function cambiar_estado_cancelarcita(id){
-   peticionJWT({
+function cambiar_estado_cancelarcita(id) {
+    peticionJWT({
         url: urlServidor + 'citas/eliminarCitasCancelar/' + id, // Asegúrate de cambiar la ruta
         type: 'GET',
         dataType: 'json',
-        beforeSend: function(xhr) {
+        beforeSend: function (xhr) {
             let token = localStorage.getItem('token');
             if (token) {
                 xhr.setRequestHeader('Authorization', 'Bearer ' + token);
             }
         },
-        success: function(response) {
-        
+        success: function (response) {
+
             if (response.status) {
-  
-              Swal.fire({
-                title: "Citas Medicas",
-                text: 'Se ha cancelado la cita medica',
-                icon: 'success'
-            })
-  
-            dt_listarmedicoxid2();
-              
+
+                Swal.fire({
+                    title: "Citas Medicas",
+                    text: 'Se ha cancelado la cita medica',
+                    icon: 'success'
+                })
+
+                dt_listarmedicoxid2();
+
             }
         },
-        error: function(jqXHR, status, error) {
+        error: function (jqXHR, status, error) {
             console.log('Disculpe, existió un problema');
         }
     });
+}
+
+
+function filtrar() {
+    if (tabla) tabla.ajax.reload();
+}
+
+function limpiar() {
+    $('#fecha_desde').val('');
+    $('#fecha_hasta').val('');
+
+    if (tabla) tabla.ajax.reload();
 }

@@ -23,14 +23,64 @@
 }
 
 
+/**aQUI VA PARA MODIFICAR EL SLOT DEÈNDIENDO DEL RANGO DE HORA  EL COLOR Q SE QEDA RECORSTADP */
+/* Forzar a que el evento ocupe el 100% del slot de tiempo */
+.fc-timegrid-event-harness {
+    height: 25px !important;
+    min-height: 25px !important;
+}
+
+.fc-timegrid-event {
+    height: 100% !important;
+    min-height: 100% !important;
+    display: flex;
+
+    white-space: normal;
+    /* Permite que se vea todo el nombre */
+    font-size: 15px;
+    /* Ajusta si se corta texto */
+}
 </style>
 
 
 <div class="content-header">
     <div class="container-fluid">
+        <div class="row mb-3">
+            <div class="col-12">
+                <a class="btn btn-success" href="<?= BASE ?>examenes/ordenes">
+                    <i class="fas fa-check mr-2"></i>
+                    Ver ordenes pendientes</a>
+            </div>
+        </div>
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1 class="m-0">Administrador </h1>
+
+                <div style="display: flex; align-items: center;">
+
+                    <div
+                        style="width: 20px; height: 20px; background-color: green; margin-right: 5px; border: 1px solid #000;">
+                    </div>
+                    <span> Atendida</span>
+                    <p style="margin-right: 5px;"> </p>
+
+                    <div
+                        style="width: 20px; height: 20px; background-color: yellow; margin-right: 5px; border: 1px solid #000;">
+                    </div>
+                    <span> Pendiente</span>
+                    <p style="margin-right: 5px;"> </p>
+
+                    <div
+                        style="width: 20px; height: 20px; background-color: #00c4ff; margin-right: 5px; border: 1px solid #000;">
+                    </div>
+                    <span> Atendiendo</span>
+                    <p style="margin-right: 5px;"> </p>
+                    <div
+                        style="width: 20px; height: 20px; background-color: red; margin-right: 5px; border: 1px solid #000;">
+                    </div>
+                    <span>Hora de Almuerzo</span>
+                    <p style="margin-right: 5px;"> </p>
+                </div>
+
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -45,7 +95,7 @@
 <div class="content">
     <div class="container-fluid">
         <div class="row">
-                 <div class="col-10">
+            <div class="col-10">
                 <div id="calendario"></div>
             </div>
 
@@ -56,35 +106,7 @@
                 <h4>Detalles de la cita</h4>
                 <form id="form-cita">
 
-                    <div class="mb-3">
-                        <h5>Identificacion</h5>
-                        <div style="display: flex; flex-wrap: wrap; gap: 7px;">
-                            <div style="display: flex; align-items: center;">
-                                <div
-                                    style="width: 20px; height: 20px; background-color: green; margin-right: 5px; border: 1px solid #000;">
-                                </div>
-                                <span> Atendida</span>
-                            </div>
-                            <div style="display: flex; align-items: center;">
-                                <div
-                                    style="width: 20px; height: 20px; background-color: yellow; margin-right: 5px; border: 1px solid #000;">
-                                </div>
-                                <span> Pendiente</span>
-                            </div>
-                            <div style="display: flex; align-items: center;">
-                                <div
-                                    style="width: 20px; height: 20px; background-color: #00c4ff; margin-right: 5px; border: 1px solid #000;">
-                                </div>
-                                <span> Atendiendo</span>
-                            </div>
-                            <div style="display: flex; align-items: center;">
-                                <div
-                                    style="width: 20px; height: 20px; background-color: red; margin-right: 5px; border: 1px solid #000;">
-                                </div>
-                                <span>Hora de Almuerzo</span>
-                            </div>
-                        </div>
-                    </div>
+
 
 
 
@@ -97,10 +119,9 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group d-none">
 
-                        <label for="persona-nombres">Tipo de
-                            Cobertura</label>
+
 
                         <select class="form-control form-control-sm" id="nuevo-cobertura" disabled required>
                             <option value="0">Seleccione la Cobertura</option>
@@ -112,10 +133,9 @@
                         </select>
 
 
-                        <label for="persona-nombres">Responsable del
-                            Paciente</label>
 
-                        <input type="text" class="form-control form-control-sm  danger solo-letras" maxlength="150"
+
+                        <input type="hidden" class="form-control form-control-sm  danger solo-letras" maxlength="150"
                             minlength="4" id="nuevo-responsable" value="Voluntario" name="nombres" required>
 
                     </div>
@@ -156,7 +176,7 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class=" col-12">
-                                        <!-- small box -->
+
                                         <div class="small-box bg-success">
                                             <div class="inner">
                                                 <h3>$ <strong id="total-parcial">0.00</strong> <sup
@@ -176,29 +196,15 @@
                                 </div>
 
                                 <div class=" col-12">
-                                    <!-- small box -->
-                                  <!--   <div class="row">
 
-                                        <button id="guardar-cita" class="btn btn-primary"
-                                            style="width: 100% !important;">
-                                            <i class="fas fa-save mr-2"></i>Guardar Cita
-                                        </button>
-                                    </div> -->
                                 </div>
                             </div>
 
                         </div>
                     </div>
 
-                <!--     <div class="form-group">
-                        <label>Paciente</label>
-                        <input type="text" class="form-control" id="input-paciente" placeholder="Nombre del paciente">
-                    </div>
-                    <div class="form-group">
-                        <label>Descripción</label>
-                        <textarea class="form-control" id="input-descripcion" rows="4"></textarea>
-                    </div> -->
-            <!--         <button type="submit" class="btn btn-primary">Guardar cita</button> -->
+
+
                 </form>
             </div>
         </div>
@@ -208,49 +214,123 @@
 </div>
 
 
+
+
 <!-- Modal -->
-<div class="modal fade" id="modalAgendarCita" tabindex="-1" aria-labelledby="modalAgendarCitaLabel" aria-hidden="true">
-    <div class="modal-dialog">
+
+<!-- Modal Agendar Atención -->
+<div class="modal fade" id="modalAgendarCita" tabindex="-1">
+    <div class="modal-dialog modal-xl"> <!-- 🔥 más espacio -->
         <div class="modal-content">
+
+            <!-- HEADER -->
             <div class="modal-header">
-                <h5 class="modal-title">Agendar Cita</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                <h5 class="modal-title">Agendar Atención</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
+
+            <!-- BODY -->
             <div class="modal-body">
-                <input type="hidden" id="input-total-parcial" value="10">
+                <div class="row">
 
-                <label for="fecha_hora">Fecha y hora:</label>
-                <input type="text" id="fecha_hora" class="form-control" readonly>
-                <!-- Aquí después pondrás select paciente, servicio, etc. -->
+                    <!-- 🔵 IZQUIERDA (FORMULARIO) -->
+                    <div class="col-md-6">
 
+                        <!-- Fecha -->
+                        <div class="form-group">
+                            <label>Fecha y hora:</label>
+                            <input type="text" id="fecha_hora" class="form-control" readonly>
+                        </div>
 
-                <label for="">Paciente:</label>
+                        <!-- Paciente -->
+                        <div class="form-group mt-2">
+                            <label>Paciente:</label>
+                            <select class="form-control form-control-sm" id="cita-paciente">
+                                <option value="0">Seleccione al Paciente</option>
+                            </select>
+                        </div>
 
-                <select class="form-control form-control-sm" id="cita-paciente" required>
-                    <option value="0">Seleccione al Paciente</option>
-                </select>
+                        <!-- Tipo -->
+                        <div class="form-group mt-2">
+                            <label>Tipo de Atención</label>
+                            <select id="tipo_cita" class="form-control">
+                                <option value="consulta">Consulta</option>
+                                <option value="procedimiento">Procedimiento</option>
+                            </select>
+                        </div>
 
+                        <!-- Número orden -->
+                        <div class="form-group mt-2" id="div_numorden" style="display: none;">
+                            <label>Numero de orden:</label>
+                            <input type="text" id="nuevo-orden" class="form-control" readonly>
+                        </div>
 
+                        <!-- Procedimiento -->
+                        <div class="form-group mt-2" id="div_procedimiento" style="display:none;">
+                            <label>Tipo de Procedimiento</label>
+                            <select class="form-control form-control-sm" id="nuevo-imagen">
+                                <option value="0">Seleccione Imagen</option>
+                            </select>
 
-                <label for="persona-nombres">Seleccione el Servicio</label>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 26px;">
-                    <select class="form-control form-control-sm" id="cita-servicio" required style="flex: 1;">
-                        <option value="0">Seleccione el Servicio</option>
-                    </select>
+                            <button type="button" id="btn-agregar-pro" class="btn btn-primary mt-2">
+                                <i class="fas fa-plus"></i> Agregar Procedimientos
+                            </button>
+                        </div>
 
-                    <button id="btn-agregar" class="btn btn-primary">
-                        <i class="fas fa-plus mr-2"></i> Agregar
-                    </button>
+                        <!-- Servicio -->
+                        <div class="form-group mt-3" id="div_serv">
+                            <label>Seleccione el Servicio</label>
+                            <div style="display:flex; gap:10px;">
+                                <select class="form-control form-control-sm" id="cita-servicio">
+                                    <option value="0">Seleccione el Servicio</option>
+                                </select>
+
+                                <button type="button" id="btn-agregar" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 🟢 DERECHA (TABLA) -->
+                    <div class="col-md-6">
+                        <div class="card card-dark">
+                            <div class="card-header">
+                                <h3 class="card-title">Procedimientos</h3>
+                            </div>
+
+                            <div class="card-body">
+                                <div style="overflow:auto; max-height:350px;">
+                                    <table class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Procedimiento</th>
+                                                <th>ID</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="items-procedimientos"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-
-
-
             </div>
+
+            <!-- FOOTER -->
             <div class="modal-footer">
-                <button type="button" id="btnGuardarCita" class="btn btn-primary">Guardar cita</button>
-
-                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                <button type="button" id="btnGuardarCita" class="btn btn-primary">
+                    Guardar
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
             </div>
+
         </div>
     </div>
 </div>
@@ -281,6 +361,89 @@
 
 
 
+<!-- Modal Cancelar Orden -->
+<div class="modal fade" id="modalCancelarOrden" tabindex="-1" aria-labelledby="modalCancelarOrdenLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalCancelarOrdenLabel">Cancelar Orden</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p id="texto_cancelar_orden"></p>
+                <input type="hidden" id="orden_id_cancelar" />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+
+                <button type="button" class="btn btn-danger" id="btnConfirmarCancelarOrden">Sí, cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 
+<script>
+$(document).ready(function() {
+
+    $('#tipo_cita').on('change', function() {
+
+        if ($(this).val() === 'procedimiento') {
+
+            $('#div_procedimiento').slideDown();
+            $('#tipo_estudio_id').attr('required', true);
+
+        } else {
+
+            $('#div_procedimiento').slideUp();
+            $('#tipo_estudio_id').removeAttr('required');
+            $('#tipo_estudio_id').val('');
+
+        }
+
+    });
+
+});
+</script> -->
+
+
+<script>
+$(document).ready(function() {
+
+    $('#tipo_cita').on('change', function() {
+
+        const tipo = $(this).val();
+
+        if (tipo === 'procedimiento') {
+
+            $('#div_numorden').slideDown();
+            $('#nuevo-orden').prop('required', true);
+            $('#div_procedimiento').slideDown();
+            $('#nuevo-imagen').prop('required', true);
+            $('#div_serv').slideUp();
+
+
+
+        } else {
+
+            $('#div_procedimiento').slideUp();
+            $('#div_serv').slideDown();
+
+            $('#nuevo-imagen').prop('required', false);
+            $('#nuevo-imagen').val('0');
+
+            $('#div_numorden').slideUp();
+            $('#nuevo-orden').prop('required', false);
+            $('#nuevo-orde ').val('0');
+
+
+        }
+
+    });
+
+});
+</script>
 
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

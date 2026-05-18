@@ -29,6 +29,7 @@ $(function () {
                 localStorage.removeItem("sesion");
                 localStorage.removeItem("sesion-2");
                 localStorage.removeItem("sesion-3");
+                localStorage.removeItem("sesion-7");
 
                 loguear(); // Muestra el formulario de login
             }
@@ -90,6 +91,7 @@ $(function () {
                     localStorage.setItem('sesion', JSON.stringify(sesion));
                     localStorage.setItem('sesion-2', JSON.stringify(doctor_id));
                     localStorage.setItem('sesion-3', JSON.stringify(paciente_id));
+                    localStorage.setItem('sesion-7', JSON.stringify(doctor_id));
               
 
                     redirigir(sesion.roles_id);
@@ -151,7 +153,13 @@ $(function () {
                 window.location = urlCliente + 'inicio/citas';
                 break;
             case 4:
-                    window.location = urlCliente + 'inicio/listarcitas';
+                    window.location = urlCliente + 'gestion/mostrar';
+                break;
+            case 6:
+                    window.location = urlCliente + 'inicio/laboratorio';
+                break;
+             case 7:
+                    window.location = urlCliente + 'gestion/asignarcitas';
                 break;
             default:
                 window.location = urlCliente + 'login';

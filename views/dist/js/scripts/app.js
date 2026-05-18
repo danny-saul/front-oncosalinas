@@ -110,7 +110,7 @@ function inicializar_Menu() {
               li += `<li class="nav-item">
                                       <a href="${urlCliente}${hijo.url}" class="nav-link">
                                         <i class="far fa-circle nav-icon"></i>
-                                        <p class="text-dark">${hijo.nombre}</p>
+                                       <p class="text-white">${hijo.nombre}</p>
                                       </a>
                                     </li>`;
             });
@@ -119,7 +119,7 @@ function inicializar_Menu() {
               padre += `<li class="nav-item menu-open">
                                           <a href="#" class="nav-link">
                                             <i class="${element.icono} mr-2"></i>
-                                            <p class="text-dark">
+                                           <p class="text-white">
                                               ${element.nombre}
                                               <i class="right fas fa-angle-left"></i>
                                             </p>
@@ -132,7 +132,7 @@ function inicializar_Menu() {
               padre += `<li class="nav-item">
                                           <a href="#" class="nav-link">
                                             <i class="${element.icono} mr-2"></i>
-                                            <p class="text-dark">
+                                           <p class="text-white">
                                               ${element.nombre}
                                               <i class="right fas fa-angle-left"></i>
                                             </p>
@@ -198,6 +198,7 @@ function datos() {
   if (sesion) {
     let nombres = sesion.persona.nombre + ' ' + sesion.persona.apellido;
     let nombres2 = sesion.persona.nombre + ' ' + sesion.persona.apellido;
+    let nombres3 = sesion.persona.nombre + ' ' + sesion.persona.apellido;
     let imagen = sesion.imagen;
      let img =  `<img src="${urlServidor}fotos/usuarios/${imagen}" class="img-circle elevation-2" alt="User Image">`;
      let img2 =  `<img src="${urlServidor}fotos/usuarios/${imagen}" class="img-circle elevation-2" alt="User Image" with="70px" height="80px" style="margin-top: 22px;margin-inline: 65px;">`;
@@ -208,6 +209,7 @@ function datos() {
 
     $('#sesion-usuario').html(nombres);
     $('#nombre-usuario').html(nombres2);
+    $('#sesion-usuario3').html(nombres3);
   //  console.log(sesion);
     $('#sesion-img').html(img);
     $('#sesion-img2').html(img2);

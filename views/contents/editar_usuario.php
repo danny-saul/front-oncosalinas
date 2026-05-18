@@ -62,9 +62,9 @@
                                                                     class="col-sm-4 col-form-label">Cédula</label>
                                                                 <div class="col-sm-8">
                                                                     <input type="text"
-                                                                        class="form-control form-control-sm solo-numeros"
+                                                                        class="form-control form-control-sm"
                                                                         placeholder="09123456789" maxlength="10"
-                                                                        minlength="10" id="editar-cedula" name="cedula"
+                                                                        minlength="7" id="editar-cedula" name="cedula"
                                                                         required>
 
                                                                 </div>
@@ -135,6 +135,15 @@
                                                                 </div>
 
 
+                                                                   <label for="persona-nombres"
+                                                                    class="col-sm-4 col-form-label">Contraseña</label>
+                                                                <div class="col-sm-8">
+                                                                    <input type="text"
+                                                                        class="form-control form-control-sm  danger"
+                                                                        id="editar-contra1" name="nombres">
+                                                                </div>
+
+
                                                             </div>
 
 
@@ -186,19 +195,11 @@
                                                                 </div>
 
 
-
-                                                                <label for="" class="col-sm-4 col-form-label"></label>
-                                                                <div class="col-sm-8">
-
-                                                                </div>
+ 
                                                             </div>
 
                                                             <div class="form-group row">
-                                                                <label for="" class="col-sm-4 col-form-label"></label>
-                                                                <div class="col-sm-8">
-
-                                                                </div>
-
+                                                               
                                                                 <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label">Operadora</label>
                                                                 <div class="col-sm-8">
@@ -211,11 +212,7 @@
 
 
 
-
-                                                                <label for="" class="col-sm-4 col-form-label"></label>
-                                                                <div class="col-sm-8">
-
-                                                                </div>
+ 
                                                             </div>
                                                             <div class="form-group row">
 
@@ -240,6 +237,18 @@
                                                                         maxlength="150" minlength="4"
                                                                         id="editar-responsable" name="nombres"
                                                                         value="Voluntario">
+                                                                </div>
+
+
+                                                                   <label for="persona-nombres"
+                                                                    class="col-sm-4 col-form-label">Confirmar contraseña
+                                                                    </label>
+                                                                <div class="col-sm-8">
+                                                                    <input type="text"
+                                                                        class="form-control form-control-sm  danger"
+                                                                        maxlength="150" minlength="4"
+                                                                        id="editar-contra2" name="nombres"
+                                                                        >
                                                                 </div>
 
 

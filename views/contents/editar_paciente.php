@@ -52,9 +52,9 @@
 
                                                                         <input class="custom-control-input"
                                                                             type="checkbox" id="no-validar">
-                                                                        <label for="no-validar"
+                                                                       <!--  <label for="no-validar"
                                                                             class="custom-control-label">Pasaporte
-                                                                        </label>
+                                                                        </label> -->
                                                                     </div>
                                                                 </div>
 
@@ -62,9 +62,9 @@
                                                                     class="col-sm-4 col-form-label">Cédula</label>
                                                                 <div class="col-sm-8">
                                                                     <input type="text"
-                                                                        class="form-control form-control-sm solo-numeros"
+                                                                        class="form-control form-control-sm"
                                                                         placeholder="09123456789" maxlength="10"
-                                                                        minlength="10" id="editar-cedula" name="cedula"
+                                                                        minlength="7" id="editar-cedula" name="cedula"
                                                                         required>
 
                                                                 </div>
@@ -159,15 +159,15 @@
 
                                                                 </div>
 
-                                                                <label for="persona-nombres"
+                                                               <!--  <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label">Tipo de
                                                                     Seguro</label>
                                                                 <div class="col-sm-8">
                                                                     <select class="form-control form-control-sm"
                                                                         id="editar-tipo-seguro">
                                                                     </select>
-                                                                </div>
-
+                                                                </div> -->
+<!-- 
                                                                 <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label">Rol</label>
                                                                 <div class="col-sm-8">
@@ -175,15 +175,15 @@
                                                                         id="editar-rol"  required>
 
                                                                     </select>
-                                                                </div>
+                                                                </div> -->
 
-                                                                <label for="persona-nombres"
+                                                              <!--   <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label">Usuario</label>
                                                                 <div class="col-sm-8">
                                                                     <input type="text"
                                                                         class="form-control form-control-sm  danger"
                                                                         id="editar-usuario2" name="nombres">
-                                                                </div>
+                                                                </div> -->
 
 
 
@@ -220,7 +220,7 @@
                                                             <div class="form-group row">
 
 
-                                                                <label for="persona-nombres"
+                                   <!--                              <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label">Tipo de
                                                                     Cobertura</label>
                                                                 <div class="col-sm-8">
@@ -229,7 +229,7 @@
 
 
                                                                     </select>
-                                                                </div>
+                                                                </div> -->
 
                                                                 <label for="persona-nombres"
                                                                     class="col-sm-4 col-form-label">Responsable del
@@ -263,7 +263,7 @@
 
                                                 </div>
                                                 <div class="card card-success">
-                                                    <div class="card-header">
+                                                    <div class="card-header d-none">
                                                         <h4 class="card-title w-100">
                                                             <a id="acordion-usuario" class="d-block w-100"
                                                                 data-toggle="collapse" href="#collapseTwo">
@@ -274,7 +274,7 @@
 
                                                     <div class="card-body">
 
-                                                        <div class="row">
+                                                        <div class="row d-none">
                                                             <div class="col-12">
                                                                 <div class="form-group">
                                                                     <label for="img-usuario">Imagen</label>
@@ -299,7 +299,7 @@
 
                                                     </div>
 
-                                                    <div class="card-header">
+                                                    <div class="card-header d-none">
                                                         <h4 class="card-title w-100">
                                                             <a id="acordion-usuario" class="d-block w-100"
                                                                 data-toggle="collapse" href="#collapseTwo">
@@ -310,7 +310,7 @@
 
                                                     <div class="card-body">
 
-                                                        <div class="row">
+                                                        <div class="row d-none">
                                                             <div class="col-12">
                                                                 <div class="form-group">
                                                                     <label for="img-usuario-cedula">Subir Cedula</label>

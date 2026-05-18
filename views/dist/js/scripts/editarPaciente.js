@@ -201,7 +201,7 @@ function editar_usuario2() {
                 $('#editar-celular').val(response.usuario.persona.celular);
                 $('#editar-correo').val(response.usuario.correo);
                 $('#editar-direccion').val(response.usuario.persona.direccion);
-                $('#editar-usuario2').val(nombre_usuario);
+             //   $('#editar-usuario2').val(nombre_usuario);
 
 
 
@@ -209,9 +209,9 @@ function editar_usuario2() {
 
                 $('#editar-genero').val(response.usuario.persona.sexo.id);
                 $('#editar-cobertura').val(response.usuario.persona.tipo_cobertura.id);//nombre_del_rol
-                $('#editar-rol').val(response.usuario.roles.id);//nombre_del_rol
+             //   $('#editar-rol').val(response.usuario.roles.id);//nombre_del_rol
                 $('#editar-operadora').val(response.usuario.persona.operadora.id);//nombre_del_rol
-                $('#editar-tipo-seguro').val(response.usuario.persona.tipo_seguro.id);//nombre_del_rol
+           //     $('#editar-tipo-seguro').val(response.usuario.persona.tipo_seguro.id);//nombre_del_rol
 
                 
                  // Obtener el PDF asociado al usuario
@@ -371,7 +371,7 @@ function editandousuariol() {
 
         let id = $('#id-usuario').val();//usuario_id
         let persona_id = $('#id-persona').val();
-        let usuario = $('#editar-usuario2').val();//nombre_usuario
+     //   let usuario = $('#editar-usuario2').val();//nombre_usuario
         let correo = $('#editar-correo').val();//correo_usuario
         let nombre = $('#editar-nombre').val();
         let apellido = $('#editar-apellido').val();
@@ -382,24 +382,24 @@ function editandousuariol() {
         let fecha_nacimiento = $('#editar-fecha').val();
         let direccion = $('#editar-direccion').val();
         let sexo_id = $('#editar-genero option:selected').val();//sexo_id
-        let tipo_cobertura_id = $('#editar-cobertura option:selected').val();//sexo_id
-        let tipo_seguro_id = $('#editar-tipo-seguro option:selected').val();//sexo_id
+     //   let tipo_cobertura_id = $('#editar-cobertura option:selected').val();//sexo_id
+    //    let tipo_seguro_id = $('#editar-tipo-seguro option:selected').val();//sexo_id
         let operadora_id = $('#editar-operadora option:selected').val();//sexo_id
-        let roles_id = $('#editar-rol option:selected').val();//sexo_id
+     //   let roles_id = $('#editar-rol option:selected').val();//sexo_id
  
 
         let json = {
             usuario: {
                 id: id,
                 persona_id: persona_id,
-                roles_id: roles_id,
-                usuario: usuario,
+             //   roles_id: roles_id,
+            //    usuario: usuario,
                 correo: correo,
-                tipo_seguro_id:tipo_seguro_id,
+            //    tipo_seguro_id:tipo_seguro_id,
                 nombre: nombre,
                 operadora_id:operadora_id,
                 cedula: cedula,
-                tipo_cobertura_id:tipo_cobertura_id,
+            //    tipo_cobertura_id:tipo_cobertura_id,
                 celular: celular,
                 apellido: apellido,
                 responsable:responsable,
@@ -413,7 +413,7 @@ function editandousuariol() {
 
         peticionJWT({
             // la URL para la petición
-            url: urlServidor + 'usuario/editar',
+            url: urlServidor + 'paciente/editar',
             type: 'POST',
             data: { data: JSON.stringify(json) },
             dataType: 'json',
@@ -436,6 +436,8 @@ function editandousuariol() {
                     })
                    
                     $('#editar-usuario').val('');
+                                location.href = urlCliente + 'gestion/listarpacientes';
+
                     
                 } else {
                     Swal.fire({

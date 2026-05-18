@@ -4,6 +4,8 @@ _init();
 function _init() {
     cargarDoctorH();
     cargarPaciente();
+    selectTipoEstudio();
+    generarNumerosOrden();
     // cancelarCita();
     $('#select-doctor-ver').on('change', function () {
         const doctorId = $(this).val();
@@ -15,10 +17,11 @@ function _init() {
     selectServicios();
 
     agregar_servicios();
+    agregar_procedimientos();
 }
 
 function cargarDoctorH() {
-   peticionJWT({
+    peticionJWT({
         url: urlServidor + 'doctor/listardoctor',
         type: 'GET',
         dataType: 'json',
@@ -40,6 +43,91 @@ function cargarDoctorH() {
         },
         error: function () {
             console.log('Error al cargar doctores');
+        }
+    });
+}
+
+
+
+function selectTipoEstudio() {
+    $('#nuevo-imagen').select2({
+        width: '100%',
+        placeholder: 'Buscar tipo de estudio',
+        allowClear: true,
+        minimumInputLength: 1,
+        dropdownParent: $('#modalAgendarCita'),
+
+        ajax: {
+            url: urlServidor + 'tipoestudio/listar',
+            dataType: 'json',
+            delay: 250,
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            },
+            data: function (params) {
+                return {
+                    q: params.term // término que escribe el usuario
+                };
+            },
+            processResults: function (data) {
+                let resultados = data.map(element => {
+                    return {
+                        id: element.id,
+                        text: `${element.codigo} - ${element.descripcion}`
+                    };
+                });
+
+                return {
+                    results: resultados
+                };
+            },
+            cache: true
+        },
+        language: {
+            inputTooShort: () => 'Escriba al menos un carácter',
+            noResults: () => 'No se encontraron resultados'
+        }
+    });
+}
+
+
+function selectTipoEstudio2() {
+    $('#nuevo-imagen').select2({
+        width: '100%',
+        placeholder: 'Buscar tipo de estudio',
+        allowClear: true,
+        minimumInputLength: 1,
+        dropdownParent: $('#modalAgendarCita'),
+
+        ajax: {
+            url: urlServidor + 'tipoestudio/listar',
+            dataType: 'json',
+            delay: 250,
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            },
+            data: function (params) {
+                return {
+                    q: params.term // término que escribe el usuario
+                };
+            },
+            processResults: function (data) {
+                let resultados = data.map(element => {
+                    return {
+                        id: element.id,
+                        text: `${element.codigo} - ${element.descripcion}`
+                    };
+                });
+
+                return {
+                    results: resultados
+                };
+            },
+            cache: true
+        },
+        language: {
+            inputTooShort: () => 'Escriba al menos un carácter',
+            noResults: () => 'No se encontraron resultados'
         }
     });
 }
@@ -336,7 +424,7 @@ function cargarHorariosDoctor(doctorId) {
  */
 
 function cargarPaciente() {
-   peticionJWT({
+    peticionJWT({
         url: urlServidor + 'paciente/listar',
         type: 'GET',
         dataType: 'json',
@@ -373,7 +461,7 @@ function cargarPaciente() {
 }
 
 function cargarPaciente2() {
-   peticionJWT({
+    peticionJWT({
         url: urlServidor + 'paciente/listar',
         type: 'GET',
         dataType: 'json',
@@ -464,7 +552,7 @@ $('#btnGuardarCita').on('click', function () {
 
 
 function cargarHorariosDoctor333333(doctorId) {
-   peticionJWT({
+    peticionJWT({
         url: urlServidor + 'doctor_horario/obtenerhoras/' + doctorId,
         type: 'GET',
         dataType: 'json',
@@ -569,7 +657,7 @@ function cargarHorariosDoctor333333(doctorId) {
                         },
                         {
                             events: function (info, successCallback, failureCallback) {
-                               peticionJWT({
+                                peticionJWT({
                                     url: urlServidor + 'doctor_horario/obtenerCitasOcupadas/' + doctorId,
                                     type: 'GET',
                                     dataType: 'json',
@@ -748,16 +836,20 @@ function cargarHorariosDoctor(doctorId) {
                         right: 'dayGridMonth,timeGridWeek,timeGridDay'
                     },
 
-                  
- 
+
+
 
                     eventClick: function (info) {
-                        /*  const estado = info.event.extendedProps.estado_cita_id; */
-                        const estado = info.event.extendedProps.estado_cita_id;
 
-                        if (info.event.source.id === 'ocupadas') {
-                            if (estado === 1) { // Solo si está pendiente
-                                const citaId = info.event.id;
+                        const tipoEvento = info.event.extendedProps.tipo_evento;
+
+                        // Yeloow SI ES CITA
+                        if (tipoEvento === 'cita') {
+
+                            const estado = info.event.extendedProps.estado_cita_id;
+
+                            if (estado === 1) {
+                                const citaId = info.event.id.replace('cita_', '');
                                 const paciente = info.event.title;
                                 const hora = info.event.start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
@@ -773,6 +865,42 @@ function cargarHorariosDoctor(doctorId) {
                                 });
                             }
                         }
+
+                        // 🟩 SI ES ORDEN
+                        if (tipoEvento === 'orden') {
+
+                            const ordenId = info.event.extendedProps.orden_id;
+
+                            const estado_o = info.event.extendedProps.estado_orden_id;
+
+                                if (estado_o === 1) {
+
+                                const ordenId = info.event.id.replace('orden_', '');
+                                const paciente = info.event.title;
+                                const hora = info.event.start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                                $('#modalCancelarOrden').modal('show');
+                                $('#orden_id_cancelar').val(ordenId);
+                                $('#texto_cancelar_orden').text(`¿Cancelar orden de ${paciente} a las ${hora}?`);
+                            } else {
+                                Swal.fire({
+                                    icon: 'warning',
+                                    title: 'No permitido',
+                                    text: 'Solo puedes cancelar orden en estado pendiente.',
+                                    confirmButtonColor: '#3085d6'
+                                });
+                            }
+
+                          /*   Swal.fire({
+                                icon: 'info',
+                                title: 'Orden médica',
+                                text: `Orden ID: ${ordenId}`,
+                                confirmButtonColor: '#3085d6'
+                            });
+ */
+                            // aquí puedes abrir otro modal si quieres
+                             
+                        }
                     }
                     ,
 
@@ -784,7 +912,7 @@ function cargarHorariosDoctor(doctorId) {
                     nowIndicator: true,
                     slotDuration: intervalo,
                     slotLabelInterval: intervalo,
-                    height:800, // ajusta a tu gusto: 400, 500, etc.
+                    height: 800, // ajusta a tu gusto: 400, 500, etc.
                     slotMinHeight: 390, // ← aquí aumentas el alto de cada bloque de hora (prueba 40, 50, etc.)
 
                     eventSources: [
@@ -794,7 +922,7 @@ function cargarHorariosDoctor(doctorId) {
                         },
                         {
                             events: function (info, successCallback, failureCallback) {
-                               peticionJWT({
+                                peticionJWT({
                                     url: urlServidor + 'doctor_horario/obtenerCitasOcupadas/' + doctorId,
                                     type: 'GET',
                                     dataType: 'json',
@@ -826,24 +954,24 @@ function cargarHorariosDoctor(doctorId) {
                         }
                     ],
 
-             
+
                     selectAllow: function (selectInfo) {
                         const ahora = new Date();
                         const fechaInicio = new Date(selectInfo.start);
-
-                        // 1. Bloquear días anteriores completos
-                        const hoySinHora = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
-                        const fechaInicioSinHora = new Date(fechaInicio.getFullYear(), fechaInicio.getMonth(), fechaInicio.getDate());
-
-                        if (fechaInicioSinHora < hoySinHora) {
-                            return false; // bloquea días anteriores
-                        }
-
-                        // 2. Bloquear horas pasadas en día actual
-                        const esHoy = hoySinHora.getTime() === fechaInicioSinHora.getTime();
-                        if (esHoy && fechaInicio < ahora) {
-                            return false; // bloquea horas pasadas hoy
-                        }
+                        /* 
+                                                // 1. Bloquear días anteriores completos
+                                                const hoySinHora = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+                                                const fechaInicioSinHora = new Date(fechaInicio.getFullYear(), fechaInicio.getMonth(), fechaInicio.getDate());
+                        
+                                                if (fechaInicioSinHora < hoySinHora) {
+                                                    return false; // bloquea días anteriores
+                                                }
+                        
+                                                // 2. Bloquear horas pasadas en día actual
+                                                const esHoy = hoySinHora.getTime() === fechaInicioSinHora.getTime();
+                                                if (esHoy && fechaInicio < ahora) {
+                                                    return false; // bloquea horas pasadas hoy
+                                                } */
 
                         // 3. Validar que esté dentro del horario del médico
                         const diaSemana = fechaInicio.getDay();
@@ -895,7 +1023,7 @@ function cargarHorariosDoctor(doctorId) {
 }
 
 
-
+/* 
 $('#btnGuardarCita').on('click', function () {
     const pacienteId = $('#cita-paciente').val();
     const doctorId = $('#select-doctor-ver').val();
@@ -937,12 +1065,7 @@ $('#btnGuardarCita').on('click', function () {
 
             //Realizar peticion ajax
             guardandoNuevoagendamiento(dataToSend);
-            // Esperar 5 segundos antes de recargar la página
-            /*   setTimeout(function () {
-                 location.reload();
-               }, 1000); */
-            // Recargar la página después de guardar exitosamente
-            //   
+            
         } else {
             Swal.fire({
                 title: "Debe seleccionar al menos un servicio",
@@ -953,10 +1076,429 @@ $('#btnGuardarCita').on('click', function () {
     }
 
 });
+ */
 
 
 
+function generarNumerosOrden() {
+    peticionJWT({
+        url: urlServidor + 'ordenes/generar_numeros_aleartorios/Tabla_Orden',
+        type: 'GET',
+        dataType: 'json',
+        beforeSend: function (xhr) {
+            // Envía el token JWT en el encabezado Authorization
+            let token = localStorage.getItem('token');
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+        },
+        success: function (response) {
+            //       console.log(response);
+            if (response.estado) {
+                $('#nuevo-orden').val(response.numero);
+            }
+        },
+        error: function (jqXHR, status, error) {
+            console.log('Disculpe, existió un problema');
+        },
+        complete: function (jqXHR, status) {
+            // console.log('Petición realizada');
+        }
+    });
+}
 
+function guardarCodigo() {
+    let numeros = $('#nuevo-orden').val();
+
+    let json = {
+        numeros: {
+            numeros: numeros,
+            id_tablas: 'Tabla_Orden'
+        }
+    }
+
+    peticionJWT({
+        url: urlServidor + 'ordenes/aumentarNumerosAleartorios',
+        type: 'POST',
+        data: 'data=' + JSON.stringify(json),
+        dataType: 'json',
+        beforeSend: function (xhr) {
+            // Envía el token JWT en el encabezado Authorization
+            let token = localStorage.getItem('token');
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+        },
+        success: function (response) {
+            //  console.log(response);
+            generarNumerosOrden();
+        },
+        error: function (jqXHR, status, error) {
+            console.log('Disculpe, existió un problema');
+        },
+        complete: function (jqXHR, status) {
+            // console.log('Petición realizada');
+        }
+    });
+}
+
+
+$('#btnGuardarCita').on('click', function () {
+
+    const pacienteId = $('#cita-paciente').val();
+    const doctorId = $('#select-doctor-ver').val();
+    const fechaHora = $('#fecha_hora').val();
+    const total = $("#total-parcial").text();
+    const tipoCita = $('#tipo_cita').val();
+
+    const tr_servicios = $(".tr-servicio");
+    const servicios = [];
+
+    if (!pacienteId || !doctorId || !fechaHora || !tipoCita) {
+        Swal.fire('Complete todos los campos obligatorios');
+        return;
+    }
+
+    // 🔥 ARMAR SERVICIOS
+    if (tr_servicios.length > 0) {
+        for (let i = 0; i < tr_servicios.length; i++) {
+            servicios.push({
+                servicio_id: tr_servicios[i].innerText.trim(), // 👈 CORREGIDO: leer el texto del td
+                cantidad: 1,
+                precio: tr_servicios[i].dataset.precio ?? 0,
+                total: tr_servicios[i].dataset.total ?? 0
+            });
+        }
+    }
+
+    console.log("Servicios enviados:", servicios);
+
+    if (tipoCita === 'consulta') {
+        guardarConsulta(pacienteId, doctorId, fechaHora, total, servicios);
+    }
+
+    if (tipoCita === 'procedimiento') {
+        guardarProcedimiento(pacienteId, doctorId);
+    }
+
+});
+
+
+function guardarConsulta(pacienteId, doctorId, fechaHora, total, servicios) {
+
+    if (servicios.length === 0) {
+        Swal.fire('Debe seleccionar al menos un servicio');
+        return;
+    }
+
+    let dataToSend = {
+        citas: {
+            paciente_id: pacienteId,
+            doctor_id: doctorId,
+            fecha_hora: fechaHora,
+            total: total
+        },
+        citas_servicios: servicios
+    };
+
+    peticionJWT({
+        url: urlServidor + 'citas/guardarcitascitas',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            data: JSON.stringify(dataToSend) // 🔥 doble stringify obligatorio
+        }),
+        beforeSend: function (xhr) {
+            let token = localStorage.getItem('token');
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+        },
+        success: function (response) {
+
+            if (response.status) {
+                toastr.success("Consulta agendada correctamente");
+                cerrarModalYLimpieza();
+            } else {
+                toastr.error(response.mensaje);
+            }
+        },
+        error: function (xhr) {
+            console.error(xhr.responseText);
+            toastr.error("Error al guardar consulta");
+        }
+    });
+}
+
+ 
+
+/* function guardarProcedimiento(pacienteId, doctorId) {
+
+    let orden = {
+        citas_id: null,
+        paciente_id: pacienteId,
+        doctor_id: doctorId,
+        tipo_estudio_id: $('#nuevo-imagen').val(),
+        numero_orden: $('#nuevo-orden').val(),
+        justificacion: '',
+        resumen: '',
+        fecha: $('#fecha_hora').val()
+    };
+
+    console.log(orden);
+    
+
+    peticionJWT({
+        url: urlServidor + 'citas/ordenes',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            data: JSON.stringify({ orden: orden })
+        }),
+        success: function (response) {
+
+            if (response.status) {
+                toastr.success("Procedimiento guardado correctamente");
+                guardarCodigo();
+
+                cerrarModalYLimpieza();
+
+            } else {
+                toastr.error(response.mensaje);
+            }
+        },
+        error: function () {
+            toastr.error("Error al guardar procedimiento");
+        }
+    });
+} */
+
+
+    function guardarProcedimiento(pacienteId, doctorId) {
+
+    const filas = $(".tr-procedimientos"); // 👈 ya usas esta clase
+    const ordenes = [];
+
+    if (filas.length === 0) {
+        toastr.error("Debe agregar al menos un procedimiento");
+        return;
+    }
+
+    for (let i = 0; i < filas.length; i++) {
+
+        let tipo_estudio_id = filas[i].innerText.trim(); // 👈 tomas el ID del td oculto
+
+        ordenes.push({
+            citas_id: null,
+            paciente_id: pacienteId,
+            doctor_id: doctorId,
+            tipo_estudio_id: tipo_estudio_id,
+            numero_orden: $('#nuevo-orden').val(),
+            justificacion: '',
+            resumen: '',
+            fecha: $('#fecha_hora').val()
+        });
+    }
+
+    console.log("Ordenes a enviar:", ordenes);
+
+    peticionJWT({
+        url: urlServidor + 'citas/ordenes',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            data: JSON.stringify({ ordenes: ordenes }) // 🔥 AQUÍ EL CAMBIO
+        }),
+        success: function (response) {
+
+            if (response.status) {
+                toastr.success("Procedimientos guardados correctamente");
+                guardarCodigo();
+                cerrarModalYLimpieza2();
+            } else {
+                toastr.error(response.mensaje);
+            }
+        },
+        error: function () {
+            toastr.error("Error al guardar procedimientos");
+        }
+    });
+}
+
+function cerrarModalYLimpieza() {
+
+    $('#modalAgendarCita').modal('hide');
+    $('#cita-paciente').val('');
+    $('#total-parcial').text('0');
+    $('#items-servicios').html('');
+    $('#cita-servicio').val(0).trigger('change');
+    $('#nuevo-imagen').val('').trigger('change');
+
+    cargarPaciente2();
+    selectTipoEstudio2();
+    calendar.refetchEvents();
+}
+
+function cerrarModalYLimpieza2() {
+
+    $('#modalAgendarCita').modal('hide');
+    $('#cita-paciente').val('');
+    $('#total-parcial').text('0');
+    $('#items-procedimientos').html('');
+    $('#cita-procedimientos').val(0).trigger('change');
+    $('#nuevo-imagen').val('').trigger('change');
+
+    cargarPaciente2();
+    selectTipoEstudio2();
+    calendar.refetchEvents();
+}
+
+/* 
+$('#btnGuardarCita').on('click', function () {
+
+    const pacienteId = $('#cita-paciente').val();
+    const doctorId = $('#select-doctor-ver').val();
+    const fechaHora = $('#fecha_hora').val();
+    const totalParcial = $("#total-parcial").text();
+    const tipoCita = $('#tipo_cita').val(); // consulta o procedimiento
+
+    const tr_servicios = $(".tr-servicio");
+    const citas_servicios = [];
+
+    if (!pacienteId || !doctorId || !fechaHora || !tipoCita) {
+        alert('Complete todos los campos obligatorios');
+        return;
+    }
+
+    const dataToSend = {
+        citas: {
+            paciente_id: pacienteId,
+            doctor_id: doctorId,
+            fecha_hora: fechaHora,
+            total_parcial: totalParcial,
+            tipo_cita: tipoCita
+        }
+    };
+
+    if (validarreservacion(dataToSend)) {
+
+        if (tr_servicios.length > 0) {
+
+            for (let i = 0; i < tr_servicios.length; i++) {
+                let object = { servicios_id: tr_servicios[i].innerText };
+                citas_servicios.push(object);
+            }
+
+            dataToSend.citas_servicios = citas_servicios;
+
+           
+
+            if (tipoCita === 'procedimiento') {
+
+                let numeroOrden = $('#nuevo-orden').val();
+
+                let orden = [];
+
+                orden.push({
+                    tipo_estudio_id: $('#nuevo-imagen').val(),
+
+                    numero_orden: numeroOrden,
+
+
+                });
+
+                dataToSend.orden = orden;
+            }
+
+            guardandoNuevoagendamiento(dataToSend);
+
+        } else {
+
+            Swal.fire({
+                title: "Debe seleccionar al menos un servicio",
+                text: 'Citas',
+                icon: 'error'
+            });
+
+        }
+    }
+
+});
+
+
+
+function guardandoNuevoagendamiento(dataToSend) {
+
+    peticionJWT({
+        url: urlServidor + 'citas/guardarfull',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ data: JSON.stringify(dataToSend) }),
+        beforeSend: function (xhr) {
+            let token = localStorage.getItem('token');
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+        },
+        success: function (response) {
+
+            if (response.status) {
+
+               
+
+                if (dataToSend.citas.tipo_cita === 'procedimiento') {
+                    guardarCodigo();
+                }
+
+                toastr.options = {
+                    closeButton: true,
+                    preventDuplicates: true,
+                    positionClass: "toast-top-right",
+                    progressBar: true,
+                };
+
+                toastr["success"]("Cita agendada correctamente");
+
+                $('#modalAgendarCita').modal('hide');
+                $('#cita-paciente').val('');
+                $('#total-parcial').text('0');
+                $('#items-servicios').html('');
+                $('#cita-servicio').val(0).trigger('change');
+
+                cargarPaciente2();
+                calendar.refetchEvents();
+
+            } else {
+
+                toastr.options = {
+                    closeButton: true,
+                    preventDuplicates: true,
+                    positionClass: "toast-top-right",
+                    progressBar: true,
+                };
+
+                toastr["error"](response.mensaje);
+            }
+        },
+        error: function (xhr, status, error) {
+
+            console.error('Error al guardar cita:', error);
+
+            toastr.options = {
+                closeButton: true,
+                preventDuplicates: true,
+                positionClass: "toast-top-right",
+                progressBar: true,
+            };
+
+            toastr["error"]("Error al guardar cita, revise la consola");
+        }
+    });
+}
+ */
+
+
+/* 
 function guardandoNuevoagendamiento(dataToSend) {
    peticionJWT({
         url: urlServidor + 'citas/guardarfull',
@@ -995,8 +1537,7 @@ function guardandoNuevoagendamiento(dataToSend) {
 
 
             } else {
-                /*  alert('Error: ' + response.mensaje); */
-
+             
 
                 toastr.options = {
                     "closeButton": true,
@@ -1022,11 +1563,11 @@ function guardandoNuevoagendamiento(dataToSend) {
             toastr["error"]("Error al guardar cita, revise la consola");
 
 
-            /*  alert('Error al guardar cita, revise la consola'); */
+            
         }
     });
 }
-
+ */
 
 function validarreservacion(dataToSend) {
     let citas = dataToSend.citas;
@@ -1100,7 +1641,7 @@ function validarreservacion(dataToSend) {
 $('#btnConfirmarCancelar').click(function () {
     const citaId = $('#cita_id_cancelar').val();
 
-   peticionJWT({
+    peticionJWT({
         url: urlServidor + 'citas/cancelarfull',
         type: 'POST',
         contentType: 'application/json',
@@ -1165,9 +1706,76 @@ $('#btnConfirmarCancelar').click(function () {
 
 
 
+$('#btnConfirmarCancelarOrden').click(function () {
+    const citaId = $('#orden_id_cancelar').val();
+
+    peticionJWT({
+        url: urlServidor + 'ordenes/cancelarfullOrden',
+        type: 'POST',
+        contentType: 'application/json',
+        beforeSend: function (xhr) {
+            let token = localStorage.getItem('token');
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+        },
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('token')
+        },
+        data: JSON.stringify({ id: citaId }),
+        success: function (response) {
+            if (response.status) {
+                //  alert(response.mensaje);
+                toastr.options = {
+                    "closeButton": true,
+                    "preventDuplicates": true,
+                    "positionClass": "toast-top-right",
+                    "progressBar": true,
+                };
+
+                toastr["success"](response.mensaje);
+
+
+
+                $('#modalCancelarOrden').modal('hide');
+                // Recarga el calendario para actualizar citas
+                calendar.refetchEvents();
+            } else {
+                //alert('Error: ' + response.mensaje);
+
+                toastr.options = {
+                    "closeButton": true,
+                    "preventDuplicates": true,
+                    "positionClass": "toast-top-right",
+                    "progressBar": true,
+                };
+
+                toastr["error"](response.mensaje);
+
+
+            }
+        },
+        error: function (xhr, status, error) {
+
+            toastr.options = {
+                "closeButton": true,
+                "preventDuplicates": true,
+                "positionClass": "toast-top-right",
+                "progressBar": true,
+            };
+
+            toastr["error"]('Error al cancelar la cita: ' + error);
+
+
+            //  alert();
+        }
+    });
+});
+
+
 
 function selectServicios() {
-   peticionJWT({
+    peticionJWT({
         // la URL para la petición
         url: urlServidor + "servicios/listar",
         // especifica si será una petición POST o GET
@@ -1221,7 +1829,7 @@ function selectServicios() {
 
 
 function selectServicios2() {
-   peticionJWT({
+    peticionJWT({
         // la URL para la petición
         url: urlServidor + "servicios/listar",
         // especifica si será una petición POST o GET
@@ -1285,7 +1893,7 @@ function agregar_servicios() {
             })
 
         } else {
-           peticionJWT({
+            peticionJWT({
                 // la URL para la petición
                 url: urlServidor + "servicios/listar/" + id,
                 // especifica si será una petición POST o GET
@@ -1363,4 +1971,79 @@ function eliminar_servicio(id) {
     $('#datos-r').removeClass('d-none');
 
     calcular_totalParcial2();
+}
+
+
+
+/* aqui empieza a agregar procedimientos    */
+
+function agregar_procedimientos() {
+    $("#btn-agregar-pro").click(() => {
+        let id = $("#nuevo-imagen option:selected").val();
+        if (id == "0") {
+            Swal.fire({
+                title: "Seleccione un procedimiento",
+                text: 'Citas',
+                icon: 'info'
+            })
+
+        } else {
+            peticionJWT({
+                // la URL para la petición
+                url: urlServidor + "tipoestudio/listar/" + id,
+                // especifica si será una petición POST o GET
+                type: "GET",
+                // el tipo de información que se espera de respuesta
+                dataType: "json",
+                beforeSend: function (xhr) {
+                    // Envía el token JWT en el encabezado Authorization
+                    let token = localStorage.getItem('token');
+                    if (token) {
+                        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+                    }
+                },
+                success: function (response) {
+                    console.log(response);
+                     if (response.status) {
+                        let tr = `<tr id="fila-procedimientos-${response.tipo_estudio.id}">
+                            <td></td>
+                            <td>${response.tipo_estudio.descripcion}</td>
+                            <td class="tr-precio-pro">${response.tipo_estudio.id}</td>
+                            <td>
+                                <div>
+                                    <button class="btn btn-outline-danger"
+                                        onclick="eliminar_procedimientos(${response.tipo_estudio.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                            <td class="tr-procedimientos d-none">${response.tipo_estudio.id}</td>
+                        </tr>`;
+
+                        let li = `<li id="li-procedimientos-${response.tipo_estudio.id}" class="text-primary">${response.tipo_estudio.descripcion}</li>`;
+                        $("#items-procedimientos").append(tr);
+                        console.log(tr);
+                       
+                    } 
+                },
+                error: function (jqXHR, status, error) {
+                    console.log("Disculpe, existió un problema");
+                },
+                complete: function (jqXHR, status) {
+                    // console.log('Petición realizada');
+                },
+            });
+        }
+    });
+}
+
+ 
+ 
+
+function eliminar_procedimientos(id) {
+    let tr = "#fila-procedimientos-" + id;
+    $(tr).remove();
+    $('#datos-r').removeClass('d-none');
+
+     
 }

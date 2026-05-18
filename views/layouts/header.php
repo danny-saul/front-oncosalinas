@@ -9,7 +9,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?=NOMBRE_EMPRESA?></title>
-    <link rel="icon" type="image/png" href="<?=BASE?>views/dist/img/logocli.png" />
+    <link rel="icon" type="image/png" href="<?=BASE?>views/dist/img/oncosalinas.png" />
    
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="<?=BASE?>views/plugins/fontawesome-free/css/all.min.css">

@@ -43,7 +43,23 @@ include_once 'views/contents/examenes_laboratorio.php';
         } 
     }
 
+
+           public function ordenes()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+      //  include_once 'views/contents/consultarcitas.php';
+     
+        include_once 'views/contents/listarordenesgenerales.php';
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+
 }
+
+
 
 ?>
 

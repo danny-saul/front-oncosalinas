@@ -41,7 +41,7 @@
                                                 <div class="row">
                                                     <div class="col-12 col-md-6">
                                                         <div class="form-group row">
-                                                            <div class="col-12">
+                                                            <div class="col-12 d-none">
                                                                 <div class="custom-control custom-checkbox mb-3">
                                                                     <input class="custom-control-input" type="checkbox"
                                                                         id="no-validar">
@@ -55,9 +55,9 @@
                                                                 class="col-sm-4 col-form-label">Cédula</label>
                                                             <div class="col-sm-8">
                                                                 <input type="text"
-                                                                    class="form-control form-control-sm solo-numeros"
+                                                                    class="form-control form-control-sm"
                                                                     placeholder="09123456789" maxlength="10"
-                                                                    minlength="10" id="nuevo-cedula" name="cedula"
+                                                                    minlength="7" id="nuevo-cedula" name="cedula"
                                                                     required>
                                                                     
                                                             </div>
@@ -194,8 +194,8 @@
                                                             </div>
 
                                                             <label for="persona-nombres"
-                                                                class="col-sm-4 col-form-label">Tipo de Seguro</label>
-                                                            <div class="col-sm-8">
+                                                                class="col-sm-4 col-form-label d-none">Tipo de Seguro</label>
+                                                            <div class="col-sm-8 d-none">
                                                                 <select class="form-control form-control-sm"
                                                                     id="nuevo-tipo-seguro" disabled >
                                                                     <option value="16">Seleccione el Tipo de Seguro</option>
@@ -260,8 +260,8 @@
                                                             </div>
 
                                                             <label for="persona-nombres"
-                                                                class="col-sm-4 col-form-label">Operadora</label>
-                                                            <div class="col-sm-8">
+                                                                class="col-sm-4 col-form-label d-none">Operadora</label>
+                                                            <div class="col-sm-8 d-none">
                                                                 <select class="form-control form-control-sm"
                                                                     id="nuevo-operadora" disabled required>
                                                                     <option value="1">Seleccione la Operadora</option>
@@ -286,9 +286,9 @@
 
 
                                                             <label for="persona-nombres"
-                                                                class="col-sm-4 col-form-label">Tipo de Cobertura</label>
+                                                                class="col-sm-4 col-form-label d-none">Tipo de Cobertura</label>
                                                             <div class="col-sm-8">
-                                                                <select class="form-control form-control-sm"
+                                                                <select class="form-control form-control-sm d-none"
                                                                 id="nuevo-cobertura" disabled >
                                                                     <option value="5">Seleccione la Cobertura</option>
                                                                     <option value="1">IESS</option>
@@ -300,8 +300,8 @@
                                                             </div>
 
                                                             <label for="persona-nombres"
-                                                                class="col-sm-4 col-form-label">Responsable del Paciente</label>
-                                                            <div class="col-sm-8">
+                                                                class="col-sm-4 col-form-label d-none">Responsable del Paciente</label>
+                                                            <div class="col-sm-8 d-none">
                                                                 <input type="text"
                                                                     class="form-control form-control-sm  danger"
                                                                     maxlength="150" minlength="4" id="nuevo-responsable"
@@ -328,7 +328,7 @@
 
 
                                             </div>
-                                            <div class="card card-primary">
+                                            <div class="card card-primary d-none">
                                                 <div class="card-header">
                                                     <h4 class="card-title w-100">
                                                         <a id="acordion-usuario" class="d-block w-100"
@@ -393,14 +393,14 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="form-group row">
-
-                                                        <button type="submit" class="btn btn-primary"><i
-                                                                class="fas fa-save mr-2"></i>Guardar</button>
-                                                    </div>
-
+                                                    
                                                 </div>
+                                                
+                                            </div>
+                                            <div class="form-group row">
 
+                                                <button type="submit" class="btn btn-primary"><i
+                                                        class="fas fa-save mr-2"></i>Guardar</button>
                                             </div>
                                         </form>
                                     </div>

@@ -1,5 +1,5 @@
-const urlServidor = "http://192.168.1.20:8000/api/";
-const urlCliente =  "http://192.168.1.20:8080/oncosalinas/web/"; 
+const urlServidor = "http://192.168.100.25:8000/api/";
+const urlCliente =  "http://192.168.100.25:8080/oncosalinas/web/"; 
 
 const Nombre_Empresa = "ONCO SALINAS";
 const Descripcion = "CONSULTORIO DE ESPECIALIDADES MEDICAS";

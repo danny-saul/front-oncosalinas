@@ -22,6 +22,23 @@
     background-color: rgba(255, 255, 255, 0.69) !important;
 }
 
+/**aQUI VA PARA MODIFICAR EL SLOT DEÈNDIENDO DEL RANGO DE HORA  EL COLOR Q SE QEDA RECORSTADP */
+/* Forzar a que el evento ocupe el 100% del slot de tiempo */
+.fc-timegrid-event-harness {
+    height: 25px !important;
+    min-height: 25px !important;
+}
+
+.fc-timegrid-event {
+    height: 100% !important;
+    min-height: 100% !important;
+    display: flex;
+ 
+    white-space: normal; /* Permite que se vea todo el nombre */
+    font-size: 15px; /* Ajusta si se corta texto */
+}
+
+
 
 </style>
 

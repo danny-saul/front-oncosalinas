@@ -38,6 +38,7 @@
                                         <th>Tipo Estudio</th>
                                         <th>Paciente</th>
                                         <th>Medico</th>
+                                        <th>Fecha - Hora</th>
                                         <!--   <th>Especialidad</th> -->
                                         <!--  <th>Hora</th>
                                         <th>Fecha</th> -->

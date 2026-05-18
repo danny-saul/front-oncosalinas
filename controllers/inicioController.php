@@ -110,6 +110,34 @@ class InicioController
         } 
     }
 
+        public function vercitas2()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+    //include_once 'views/contents/consultarcitas.php';
+       include_once 'views/contents/vercitas.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+
+
+          public function vercitas3()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+    //include_once 'views/contents/consultarcitas.php';
+       include_once 'views/contents/vercitas3inter.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+
+
     public function crearCita()
     {
         $dataPost = isset($_POST['data']);
@@ -135,7 +163,38 @@ class InicioController
             echo 'no hay token por post';
         } 
     }
+
+       public function laboratorio()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+    //    include_once 'views/contents/consultarcitas.php';
+        include_once 'views/contents/dashboardlaboratorio.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
    
+
+           public function citasgpendientes()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+    //    include_once 'views/contents/consultarcitas.php';
+        include_once 'views/contents/citasgpendientesrecepcionista.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+    }
+   
+
+
+
+    
 }
 
 ?>
