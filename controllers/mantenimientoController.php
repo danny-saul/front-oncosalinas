@@ -47,7 +47,26 @@ class MantenimientoController
         } 
 
     }
+
+
+    
+         public function diagnostico()
+    {
+        $dataPost = isset($_POST['data']);
+
+        if(!$dataPost) {
+            //  include_once 'views/contents/consultarcitas.php';
+            include_once 'views/contents/crearDiagnostico.php';
+     
+        }else{
+            echo 'no hay token por post';
+        } 
+
+    }
    
+
+
+    
 }
 
 

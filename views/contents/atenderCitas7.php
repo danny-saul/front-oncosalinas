@@ -3,101 +3,101 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-    .ficha-paciente {
-        background: #ffffff;
-        border-radius: 15px;
-        padding: 25px 60px;
-        /* Aumenta el padding lateral */
-        max-width: 100%;
-        margin: 0 auto;
-        font-family: 'Segoe UI', sans-serif;
-    }
+.ficha-paciente {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 25px 60px;
+    /* Aumenta el padding lateral */
+    max-width: 100%;
+    margin: 0 auto;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-    .foto-cuadrada {
-        width: 140px;
-        height: 140px;
-        object-fit: cover;
-        border: none;
-        box-shadow: none;
-        border-radius: 0 !important;
-        /* elimina cualquier redondeo */
-    }
+.foto-cuadrada {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: none;
+    box-shadow: none;
+    border-radius: 0 !important;
+    /* elimina cualquier redondeo */
+}
 
 
-    .ficha-paciente .foto {
-        width: 140px;
-        height: 140px;
-        object-fit: cover;
-        border: none;
-        box-shadow: none;
-        border-radius: 0 !important;
-    }
+.ficha-paciente .foto {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: none;
+    box-shadow: none;
+    border-radius: 0 !important;
+}
 
-    .ficha-paciente .nombre-foto {
-        font-weight: 600;
-        margin-top: 10px;
-        color: #007bff;
-        font-size: 1.1rem;
-    }
+.ficha-paciente .nombre-foto {
+    font-weight: 600;
+    margin-top: 10px;
+    color: #007bff;
+    font-size: 1.1rem;
+}
 
-    .fila-dato {
+.fila-dato {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.label-campo {
+    min-width: 140px;
+    font-weight: bold;
+    color: #333;
+    padding-right: 10px;
+    text-align: right;
+}
+
+.valor-campo {
+    flex: 1;
+    border-bottom: 1.5px solid #007bff66;
+    padding-bottom: 3px;
+    color: #222;
+}
+
+@media (min-width: 768px) {
+    .ficha-paciente .row-cols-datos {
         display: flex;
-        margin-bottom: 12px;
+        justify-content: space-between;
+        gap: 50px;
+        /* Separación horizontal entre columnas */
+    }
+}
+
+@media (max-width: 768px) {
+    .fila-dato {
+        flex-direction: column;
     }
 
     .label-campo {
-        min-width: 140px;
-        font-weight: bold;
-        color: #333;
-        padding-right: 10px;
-        text-align: right;
+        text-align: left;
+        margin-bottom: 4px;
     }
 
     .valor-campo {
-        flex: 1;
-        border-bottom: 1.5px solid #007bff66;
-        padding-bottom: 3px;
-        color: #222;
+        width: 100%;
     }
+}
 
-    @media (min-width: 768px) {
-        .ficha-paciente .row-cols-datos {
-            display: flex;
-            justify-content: space-between;
-            gap: 50px;
-            /* Separación horizontal entre columnas */
-        }
-    }
+.card-expandible {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s ease;
+}
 
-    @media (max-width: 768px) {
-        .fila-dato {
-            flex-direction: column;
-        }
-
-        .label-campo {
-            text-align: left;
-            margin-bottom: 4px;
-        }
-
-        .valor-campo {
-            width: 100%;
-        }
-    }
-
-    .card-expandible {
-        overflow: hidden;
-        max-height: 0;
-        opacity: 0;
-        transform: translateY(-10px);
-        transition: all 0.4s ease;
-    }
-
-    .card-expandible.activa {
-        max-height: 1000px;
-        /* suficiente para que abra completo */
-        opacity: 1;
-        transform: translateY(0);
-    }
+.card-expandible.activa {
+    max-height: 1000px;
+    /* suficiente para que abra completo */
+    opacity: 1;
+    transform: translateY(0);
+}
 </style>
 
 
@@ -360,21 +360,25 @@
                     </div>
 
                     <!-- Botones (otro 50%) -->
-                    <div class="col-md-6 d-flex align-items-center">
+                    <div class="col-md-12 d-flex align-items-center">
                         <div class="row w-100">
                             <!-- Columna izquierda de botones -->
-                            <div class="col-6 d-flex flex-column align-items-center justify-content-center">
-                                <button class="btn btn-primary w-100 mb-2" disabled>Consulta Ginecologica</button>
-                                <button class="btn btn-success w-100 mb-2" disabled>Consulta Obstetrica</button>
-                                <button class="btn btn-warning w-100 mb-2" disabled data-toggle="modal"
+                            <div class="col-6 d-flex flex-column align-items-center justify-content-center" >
+                            <!--     <button class="btn btn-primary w-100 mb-2" disabled>Consulta Ginecologica</button>
+                                <button class="btn btn-secondary w-100 mb-2" disabled>Consulta Obstetrica</button>
+                                <button class="btn btn-info w-100 mb-2" disabled data-toggle="modal"
                                     data-target="#modal-interconsulta" data-backdrop="static"
-                                    data-keyboard="false">Consulta Pediatrica</button>
+                                    data-keyboard="false">Consulta Pediatrica</button> -->
                             </div>
                             <!-- Columna derecha de botones -->
-                            <div class="col-6 d-flex flex-column align-items-center justify-content-center">
-                                <button class="btn btn-danger w-100 mb-2" disabled>Consentimiento</button>
-                                <button class="btn btn-info w-100 mb-2" disabled>Certificados Medicos</button>
-                                <button class="btn btn-secondary w-100 mb-2" id="btn-guardar">Guardar Atencion</button>
+                            <div class="col-6 d-flex flex-column align-items-center justify-content-center" style="margin-top: -197px;">
+                                <button  id="btn-certificado" class="btn btn-warning w-100 mb-2" data-toggle="modal"
+                                    data-target="#modal-registrar-certificado" data-backdrop="static"
+                                    data-keyboard="false">Certificados Medicos</button>
+                                 <button id="btn-consentimiento" data-toggle="modal"
+                                    data-target="#modal-registrar-consentimiento" data-backdrop="static"
+                                    data-keyboard="false"  class="btn btn-info w-100 mb-2" >Consentimiento Informado</button> 
+                                <button class="btn btn-success w-100 mb-2" id="btn-guardar">Guardar Atencion</button>
                             </div>
                         </div>
                     </div>
@@ -441,11 +445,11 @@
                             </a>
                         </li>
 
-                        <li class="nav-item" id="tcertificado">
+                      <!--   <li class="nav-item" id="tcertificado">
                             <a class="nav-link" href="#tab_3" data-toggle="tab">
                                 <i class="fas fa-file" style="color: #dc3545;"></i> Certificados Medicos
                             </a>
-                        </li>
+                        </li> -->
 
 
                 </div>
@@ -1045,7 +1049,8 @@
                                                                     <div class="form-group">
                                                                         <label>Observación</label>
                                                                         <input type="text"
-                                                                            class="form-control form-control-sm" id="obs">
+                                                                            class="form-control form-control-sm"
+                                                                            id="obs">
                                                                     </div>
                                                                 </div>
 
@@ -1056,7 +1061,8 @@
                                                                         <label>&nbsp;</label><br>
                                                                         <button type="button"
                                                                             class="btn btn-sm btn-success"
-                                                                            id="btn-guardar-nuevo-receta"> + Guardar</button>
+                                                                            id="btn-guardar-nuevo-receta"> +
+                                                                            Guardar</button>
                                                                     </div>
                                                                 </div>
 
@@ -1345,10 +1351,11 @@
 
 
                                     <div class="card-body">
-                                        <button class="btn btn-secondary btn-lg" data-toggle="modal"
+                                       <!--  <button class="btn btn-secondary btn-lg" data-toggle="modal"
                                             data-target="#modal-registrar-cie" data-backdrop="static"
-                                            data-keyboard="false"><i class="fa fa-plus mr-2"></i>Registrar Diagnostico CIE-10
-                                        </button>
+                                            data-keyboard="false"><i class="fa fa-plus mr-2"></i>Registrar Diagnostico
+                                            CIE-10
+                                        </button> -->
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
@@ -1949,7 +1956,7 @@
 
 
 
-                        <div class="tab-pane" id="tab_3">
+                     <!--    <div class="tab-pane" id="tab_3">
                             <div class="form-group row">
 
                                 <div class="col-12">
@@ -2079,12 +2086,11 @@
 
                             </div>
 
-                            <!-- <button type="button" id="btn-guardar" class="btn btn-primary"><i
-                                    class="fas fa-save mr-2"></i>Guardar</button> -->
+                   
                         </div>
+ -->
 
-
-    <div class="tab-pane" id="tab_9">
+                        <div class="tab-pane" id="tab_9">
                             <div id="collapseOne" class="collapse show" data-parent="#accordion">
                                 <section class="content">
                                     <div class="container-fluid">
@@ -2188,7 +2194,7 @@
 
                             </div>
                         </div>
-                     
+
 
                         <!--     <div class="tab-pane" id="tab_9">
                             <div id="collapseOne" class="collapse show" data-parent="#accordion">
@@ -3941,13 +3947,13 @@
 
 <!-- RECETAS -->
 <style>
-    .modal-full-custom {
-        max-width: 95%;
-    }
+.modal-full-custom {
+    max-width: 95%;
+}
 
-    .modal-full-custom {
-        max-width: 98%;
-    }
+.modal-full-custom {
+    max-width: 98%;
+}
 </style>
 
 <div class="modal fade" id="modalEditarNewReceta" tabindex="-1" role="dialog"
@@ -3982,9 +3988,7 @@
                         <div class="form-group">
                             <label># de Receta</label>
 
-                            <input id="nuevo-num-new-receta"
-                                disabled
-                                class="form-control text-center font-weight-bold">
+                            <input id="nuevo-num-new-receta" disabled class="form-control text-center font-weight-bold">
                         </div>
 
                     </div>
@@ -4020,8 +4024,7 @@
 
                             <label>Cant.</label>
 
-                            <input id="new-editar-cantidad"
-                                class="form-control form-control-sm solo-numeros">
+                            <input id="new-editar-cantidad" class="form-control form-control-sm solo-numeros">
 
                         </div>
 
@@ -4034,8 +4037,7 @@
 
                             <label>Dosis</label>
 
-                            <select id="new-dosis-modal"
-                                class="form-control form-control-sm">
+                            <select id="new-dosis-modal" class="form-control form-control-sm">
 
                                 <option value="0">
                                     Seleccione
@@ -4054,8 +4056,7 @@
 
                             <label>Frecuencia</label>
 
-                            <select id="new-frecuencia-modal"
-                                class="form-control form-control-sm">
+                            <select id="new-frecuencia-modal" class="form-control form-control-sm">
 
                                 <option value="0">
                                     Seleccione
@@ -4074,8 +4075,7 @@
 
                             <label>Vía</label>
 
-                            <select id="new-via-modal"
-                                class="form-control form-control-sm">
+                            <select id="new-via-modal" class="form-control form-control-sm">
 
                                 <option value="0">
                                     Seleccione
@@ -4094,8 +4094,7 @@
 
                             <label>Días</label>
 
-                            <input id="new-duracion-resumen"
-                                class="form-control form-control-sm">
+                            <input id="new-duracion-resumen" class="form-control form-control-sm">
 
                         </div>
 
@@ -4108,8 +4107,7 @@
 
                             <label>Obs.</label>
 
-                            <input id="new-observacion-resumen"
-                                class="form-control form-control-sm">
+                            <input id="new-observacion-resumen" class="form-control form-control-sm">
 
                         </div>
 
@@ -4120,8 +4118,7 @@
                         <div class="form-group">
 
 
-                            <button type="button"
-                                class="btn btn-success btn-sm btn-block"
+                            <button type="button" class="btn btn-success btn-sm btn-block"
                                 id="agg-orden-labs-new-receta">
 
                                 + Guardar
@@ -4140,8 +4137,7 @@
 
                     <div class="col-12 table-responsive">
 
-                        <table class="table table-bordered table-hover table-striped"
-                            id="orden-lab-tabla-new">
+                        <table class="table table-bordered table-hover table-striped" id="orden-lab-tabla-new">
 
                             <thead class="bg-primary text-white">
 
@@ -4178,17 +4174,13 @@
             <!-- FOOTER -->
             <div class="modal-footer">
 
-                <button type="button"
-                    class="btn btn-secondary"
-                    data-dismiss="modal">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
 
                     <i class="fas fa-times mr-2"></i>
                     Cerrar
                 </button>
 
-                <button type="button"
-                    class="btn btn-primary"
-                    id="guardarEdicionOrdenNewReceta">
+                <button type="button" class="btn btn-primary" id="guardarEdicionOrdenNewReceta">
 
                     <i class="fas fa-save mr-2"></i>
                     Guardar Cambios
@@ -4266,6 +4258,397 @@
     </div>
 </div>
 
+
+<div class="modal fade" id="modal-registrar-certificado" tabindex="-1" role="dialog"
+    aria-labelledby="modalRegistrarCertificadoLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+
+        <div class="modal-content shadow-lg border-0">
+
+            <!-- HEADER -->
+            <div class="modal-header bg-primary">
+
+                <h5 class="modal-title text-white" id="modalRegistrarCertificadoLabel">
+                    <i class="fas fa-file-medical mr-2"></i>
+                    CERTIFICADO MÉDICO
+                </h5>
+
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <!-- TIPO CONTINGENCIA -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Tipo de Contingencia
+                        </label>
+
+                        <select class="form-control" id="tipo-contingencia2">
+                        
+                        </select>
+                    </div>
+
+                    <!-- DIAS REPOSO -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Días de Reposo
+                        </label>
+
+                        <input type="text"
+                            class="form-control solo-numeros"
+                            placeholder="Ej: 3"
+                            maxlength="3"
+                            id="dia-descanso"
+                            required>
+                    </div>
+
+                    <!-- ACTIVIDAD -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Actividad Laboral
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            placeholder="Ingrese actividad laboral"
+                            id="actividad-laboral"
+                            required>
+                    </div>
+
+                    <!-- EMPRESA -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Empresa o Lugar de Trabajo
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            placeholder="Ingrese empresa"
+                            maxlength="150"
+                            id="entidad-trabajo"
+                            required>
+                    </div>
+
+                    <!-- DIRECCION -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Dirección
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            placeholder="Ingrese dirección"
+                            id="direccion-trabajo"
+                            required>
+                    </div>
+
+                    <!-- AISLAMIENTO -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Tipo de Aislamiento
+                        </label>
+
+                        <select class="form-control" id="tipo-aislamiento2">
+                         
+                        </select>
+                    </div>
+
+                    <!-- OBSERVACION -->
+                    <div class="col-12 mb-2">
+                        <label class="font-weight-bold">
+                            Observación
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            rows="3"
+                            id="observacion-certificado"
+                            placeholder="Ingrese observaciones"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer bg-light">
+
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    <i class="fas fa-times mr-1"></i>
+                    Cerrar
+                </button>
+
+                <button type="button" class="btn btn-primary" id="guardarCertificadoMedico">
+                    <i class="fas fa-save mr-1"></i>
+                    Guardar Certificado
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+/**MODAL CONSENTIMIENTO */
+
+<div class="modal fade" id="modal-registrar-consentimiento" tabindex="-1" role="dialog"
+    aria-labelledby="modalRegistrarConsentimientoLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+
+        <div class="modal-content shadow-lg border-0">
+
+            <!-- HEADER -->
+            <div class="modal-header bg-primary">
+
+                <h5 class="modal-title text-white" id="modalRegistrarCertificadoLabel">
+                    <i class="fas fa-file-medical mr-2"></i>
+                    CONSENTIMIENTO INFORMADO 
+                </h5>
+
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body">
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Consentimiento informado para:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                           
+                            id="c-informadopara"
+                            required>
+                    </div>
+
+
+                       <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Servicio:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                           
+                            id="c-servicio"
+                            required>
+                    </div>
+
+                    
+                    <!-- TIPO CONTINGENCIA -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Diagnostico CIE-10
+                        </label>
+
+                        <select class="form-control" id="c-diagnostico">
+                            <option value="0">Seleccione el diagnostico</option>
+                        
+                        </select>
+                    </div>
+
+                    <!-- DIAS REPOSO -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Nombre del procedimiento recomendado
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="c-procedimiento"
+                            required>
+                    </div>
+
+                    <!-- ACTIVIDAD -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            En que consiste:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                 
+                            id="c-consiste"
+                            required>
+                    </div>
+
+                    <!-- EMPRESA -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                           Como se realiza:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                            id="c-realiza"
+                            required>
+                    </div>
+
+                         <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                           Grafico
+                        </label>
+
+                        <input type="file"
+                            class="form-control"
+                            id="c-grafico"
+                            required>
+                    </div>
+
+                    <!-- DIRECCION -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Duracion estimada de la intervencion:
+                        </label>
+
+                        <input type="text"
+                            class="form-control"
+                           
+                            id="c-duracion"
+                            required>
+                    </div>
+
+                    <!-- AISLAMIENTO -->
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Beneficios del procedimiento:
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-beneficios"
+                            required>
+                    </div>
+
+                        <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Riesgos frecuentes (Pocos graves):
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-riesgosfrecuentes"
+                            required>
+                    </div>
+
+                       <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                            Riesgos poco frecuentes (graves):
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-riesgosgraves"
+                            required>
+                    </div>
+
+
+                     <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                              DE EXISTIR, ESCRIBA LOS RIESGOS ESPECÍFICOS 
+                              RELACIONADOS CON EL PACIENTE
+                               (edad, estado de salud, creencias, valores, etc):
+
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-riesgosespecificos"
+                            required>
+                    </div>
+
+
+                     <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                              Alternativas al procedimiento
+
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-alternativas"
+                            required>
+                    </div>
+
+                       <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                              Descripcion del manejo posterior al procedimiento
+
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-descripcion"
+                            required>
+                    </div>
+
+
+                        <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">
+                              Consecuencias posibles si no se reliza el procedimiento 
+                        </label>
+
+                          <input type="text"
+                            class="form-control"
+                           
+                            id="c-consecuencia"
+                            required>
+                    </div>
+
+              
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer bg-light">
+
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    <i class="fas fa-times mr-1"></i>
+                    Cerrar
+                </button>
+
+                <button type="button" class="btn btn-primary" id="guardar-consentimiento">
+                    <i class="fas fa-save mr-1"></i>
+                    Guardar Consentimiento 
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 <!-- Modal para seleccionar tratamiento -->
 <div class="modal fade" id="modalTratamiento" tabindex="-1" role="dialog">
@@ -4578,34 +4961,28 @@
 
 
 <style>
+#modalEditarOrdenesNewLabs .modal-dialog {
+    max-width: 95%;
+}
 
-    #modalEditarOrdenesNewLabs .modal-dialog{
-        max-width: 95%;
-    }
+#modalEditarOrdenesNewLabs .modal-body {
+    padding: 1rem;
+}
 
-    #modalEditarOrdenesNewLabs .modal-body{
-        padding: 1rem;
-    }
+#modalEditarOrdenesNewLabs .fila-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+}
 
-    #modalEditarOrdenesNewLabs .fila-formulario{
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: end;
-    }
-
-    #modalEditarOrdenesNewLabs .fila-formulario .form-group{
-        margin-bottom: 0;
-    }
-
+#modalEditarOrdenesNewLabs .fila-formulario .form-group {
+    margin-bottom: 0;
+}
 </style>
 
-<div class="modal fade"
-     id="modalEditarOrdenesNewLabs"
-     tabindex="-1"
-     role="dialog"
-     aria-labelledby="modalEditarOrdenesNewLabsLabel"
-     aria-hidden="true">
+<div class="modal fade" id="modalEditarOrdenesNewLabs" tabindex="-1" role="dialog"
+    aria-labelledby="modalEditarOrdenesNewLabsLabel" aria-hidden="true">
 
     <div class="modal-dialog modal-xl" role="document">
 
@@ -4614,17 +4991,13 @@
             <!-- HEADER -->
             <div class="modal-header">
 
-                <h5 class="modal-title"
-                    id="modalEditarOrdenesNewLabsLabel">
+                <h5 class="modal-title" id="modalEditarOrdenesNewLabsLabel">
 
                     Editar Ordenes Imagenes
 
                 </h5>
 
-                <button type="button"
-                        class="close"
-                        data-dismiss="modal"
-                        aria-label="Cerrar">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
 
                     <span aria-hidden="true">&times;</span>
 
@@ -4642,9 +5015,7 @@
 
                         <label># de Orden</label>
 
-                        <input id="nuevo-num-new-laboratorio"
-                               disabled
-                               class="form-control">
+                        <input id="nuevo-num-new-laboratorio" disabled class="form-control">
 
                     </div>
 
@@ -4654,13 +5025,11 @@
                 <div class="fila-formulario">
 
                     <!-- EXAMEN -->
-                    <div class="form-group flex-fill"
-                         style="min-width:250px;">
+                    <div class="form-group flex-fill" style="min-width:250px;">
 
                         <label>Tipo de Orden Laboratorio</label>
 
-                        <select id="new-laboratorio-modal"
-                                class="form-control">
+                        <select id="new-laboratorio-modal" class="form-control">
 
                             <option value="0">
                                 Seleccione Imagen
@@ -4671,33 +5040,27 @@
                     </div>
 
                     <!-- JUSTIFICACION -->
-                    <div class="form-group flex-fill"
-                         style="min-width:250px;">
+                    <div class="form-group flex-fill" style="min-width:250px;">
 
                         <label>Justificación</label>
 
-                        <input id="new-editar-justificacion"
-                               class="form-control">
+                        <input id="new-editar-justificacion" class="form-control">
 
                     </div>
 
                     <!-- RESUMEN -->
-                    <div class="form-group flex-fill"
-                         style="min-width:250px;">
+                    <div class="form-group flex-fill" style="min-width:250px;">
 
                         <label>Resumen</label>
 
-                        <input id="new-editar-resumen"
-                               class="form-control">
+                        <input id="new-editar-resumen" class="form-control">
 
                     </div>
 
                     <!-- BOTON -->
                     <div class="form-group">
 
-                        <button type="button"
-                                class="btn btn-primary"
-                                id="agg-orden-labs-new">
+                        <button type="button" class="btn btn-primary" id="agg-orden-labs-new">
 
                             <i class="fa fa-plus mr-1"></i>
                             Agregar Examen
@@ -4713,8 +5076,7 @@
 
                     <div class="col-12 table-responsive">
 
-                        <table class="table table-striped table-bordered"
-                               id="orden-lab-tabla-new">
+                        <table class="table table-striped table-bordered" id="orden-lab-tabla-new">
 
                             <thead>
 
@@ -4751,17 +5113,13 @@
             <!-- FOOTER -->
             <div class="modal-footer">
 
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-dismiss="modal">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
 
                     Cerrar
 
                 </button>
 
-                <button type="button"
-                        class="btn btn-primary"
-                        id="guardarEdicionOrdenNew">
+                <button type="button" class="btn btn-primary" id="guardarEdicionOrdenNew">
 
                     <i class="fa fa-save mr-1"></i>
                     Guardar Cambios
@@ -4799,114 +5157,114 @@
 <!-- <script src="<?= BASE ?>views/dist/js/scripts/atenderCitas_Odontograma.js"></script> -->
 
 <script>
-    $('#toggleFicha').on('click', function() {
-        $('.card-expandible').toggleClass('activa');
-    });
+$('#toggleFicha').on('click', function() {
+    $('.card-expandible').toggleClass('activa');
+});
 </script>
 
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const pacienteId = localStorage.getItem('paciente_id');
-        const citaId = localStorage.getItem('citas_id');
+document.addEventListener('DOMContentLoaded', function() {
+    const pacienteId = localStorage.getItem('paciente_id');
+    const citaId = localStorage.getItem('citas_id');
 
-        // Si no hay datos, no hacemos nada
-        if (!pacienteId || !citaId) {
-            console.warn('Faltan paciente_id o cita_id en localStorage');
-            return;
+    // Si no hay datos, no hacemos nada
+    if (!pacienteId || !citaId) {
+        console.warn('Faltan paciente_id o cita_id en localStorage');
+        return;
+    }
+
+    const campos = [
+        'motivo-consulta',
+        'enfermedad-actual',
+        'antecedentes',
+        'ant-familiares',
+        'examen-fisico',
+        'plan',
+        'alergias',
+        'evolucion',
+
+        'h-temperatura',
+        'h-peso',
+        'h-talla',
+        'h-presion-arterial',
+        'h-pulso',
+        'h-frecuencia-respiratoria',
+        'h-imc',
+        'h-saturacion',
+        'motivo-observacion',
+        'motivo-recomendacion',
+
+        'dia-descanso',
+        'actividad-laboral',
+        'entidad-trabajo',
+        'direccion-trabajo',
+        'observacion-certificado',
+
+        'motivo-cabeza',
+        'motivo-cuello',
+        'motivo-pulmones',
+        'motivo-corazon',
+        'motivo-abdomen',
+        'motivo-extremidades',
+        'motivo-pp',
+        'motivo-otros',
+
+
+
+        //
+    ];
+
+    // Función para clave única por campo, paciente y cita
+    const key = (campo) => `textarea_${campo}_p${pacienteId}_c${citaId}`;
+
+    // Cargar datos desde localStorage si existen
+    campos.forEach(id => {
+        const textarea = document.getElementById(id);
+        const valorGuardado = localStorage.getItem(key(id));
+        if (valorGuardado) {
+            textarea.value = valorGuardado;
         }
 
-        const campos = [
-            'motivo-consulta',
-            'enfermedad-actual',
-            'antecedentes',
-            'ant-familiares',
-            'examen-fisico',
-            'plan',
-            'alergias',
-            'evolucion',
-
-            'h-temperatura',
-            'h-peso',
-            'h-talla',
-            'h-presion-arterial',
-            'h-pulso',
-            'h-frecuencia-respiratoria',
-            'h-imc',
-            'h-saturacion',
-            'motivo-observacion',
-            'motivo-recomendacion',
-
-            'dia-descanso',
-            'actividad-laboral',
-            'entidad-trabajo',
-            'direccion-trabajo',
-            'observacion-certificado',
-
-            'motivo-cabeza',
-            'motivo-cuello',
-            'motivo-pulmones',
-            'motivo-corazon',
-            'motivo-abdomen',
-            'motivo-extremidades',
-            'motivo-pp',
-            'motivo-otros',
+        // Guardar en localStorage al escribir
+        textarea.addEventListener('input', () => {
+            localStorage.setItem(key(id), textarea.value);
+        });
+    });
 
 
+    // Luego de cargar peso y talla, recalcular el IMC
+    const peso = parseFloat(localStorage.getItem(key('h-peso'))) || 0;
+    const talla = parseFloat(localStorage.getItem(key('h-talla'))) || 0;
+    if (peso > 0 && talla > 0) {
+        const imc = peso / (talla * talla);
+        const inputIMC = document.getElementById('h-imc');
+        if (inputIMC) {
+            inputIMC.value = imc.toFixed(2);
+        }
+    }
 
-            //
-        ];
+    // Guardar peso y talla en localStorage mientras se escribe, y recalcular IMC
+    $('#h-peso, #h-talla').on('input', function() {
+        const pesoVal = parseFloat($('#h-peso').val()) || 0;
+        const tallaVal = parseFloat($('#h-talla').val()) || 0;
 
-        // Función para clave única por campo, paciente y cita
-        const key = (campo) => `textarea_${campo}_p${pacienteId}_c${citaId}`;
+        localStorage.setItem(key('h-peso'), pesoVal);
+        localStorage.setItem(key('h-talla'), tallaVal);
 
-        // Cargar datos desde localStorage si existen
+        if (pesoVal > 0 && tallaVal > 0) {
+            const imc = pesoVal / (tallaVal * tallaVal);
+            $('#h-imc').val(imc.toFixed(2));
+        }
+    });
+
+    // Exponer una función global para limpiar
+    window.limpiarLocalStorageCita = function() {
         campos.forEach(id => {
-            const textarea = document.getElementById(id);
-            const valorGuardado = localStorage.getItem(key(id));
-            if (valorGuardado) {
-                textarea.value = valorGuardado;
-            }
-
-            // Guardar en localStorage al escribir
-            textarea.addEventListener('input', () => {
-                localStorage.setItem(key(id), textarea.value);
-            });
+            localStorage.removeItem(key(id));
         });
-
-
-        // Luego de cargar peso y talla, recalcular el IMC
-        const peso = parseFloat(localStorage.getItem(key('h-peso'))) || 0;
-        const talla = parseFloat(localStorage.getItem(key('h-talla'))) || 0;
-        if (peso > 0 && talla > 0) {
-            const imc = peso / (talla * talla);
-            const inputIMC = document.getElementById('h-imc');
-            if (inputIMC) {
-                inputIMC.value = imc.toFixed(2);
-            }
-        }
-
-        // Guardar peso y talla en localStorage mientras se escribe, y recalcular IMC
-        $('#h-peso, #h-talla').on('input', function() {
-            const pesoVal = parseFloat($('#h-peso').val()) || 0;
-            const tallaVal = parseFloat($('#h-talla').val()) || 0;
-
-            localStorage.setItem(key('h-peso'), pesoVal);
-            localStorage.setItem(key('h-talla'), tallaVal);
-
-            if (pesoVal > 0 && tallaVal > 0) {
-                const imc = pesoVal / (tallaVal * tallaVal);
-                $('#h-imc').val(imc.toFixed(2));
-            }
-        });
-
-        // Exponer una función global para limpiar
-        window.limpiarLocalStorageCita = function() {
-            campos.forEach(id => {
-                localStorage.removeItem(key(id));
-            });
-        };
-    });
+    };
+});
 </script>
 
 
@@ -4914,14 +5272,14 @@
 
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
 
-        // Función para crear cada diente con su SVG y bloque de carillas
-        function crearDiente(numero) {
-            let diente = document.createElement("div");
-            diente.classList.add("diente");
-            diente.dataset.numero = numero; // Asociamos el número del diente
-            diente.innerHTML = `
+    // Función para crear cada diente con su SVG y bloque de carillas
+    function crearDiente(numero) {
+        let diente = document.createElement("div");
+        diente.classList.add("diente");
+        diente.dataset.numero = numero; // Asociamos el número del diente
+        diente.innerHTML = `
         <div class="diente-numero">${numero}</div>
         <svg viewBox="0 0 50 50">
             <polygon class="cara vestibular" points="10,5 40,5 35,15 15,15" data-cara="vestibular" />
@@ -4939,129 +5297,129 @@
             <div class="carilla" data-etiqueta="RX" data-diente="${numero}">RX</div>
         </div>`;
 
-            // Eventos para las caras
-            diente.querySelectorAll(".cara").forEach(cara => {
-                cara.addEventListener("click", function(event) {
-                    event.stopPropagation();
-                    cara.classList.toggle("seleccionado");
-                });
+        // Eventos para las caras
+        diente.querySelectorAll(".cara").forEach(cara => {
+            cara.addEventListener("click", function(event) {
+                event.stopPropagation();
+                cara.classList.toggle("seleccionado");
             });
+        });
 
-            // Eventos para las carillas
-            // Eventos para las carillas
-            diente.querySelectorAll(".carilla").forEach(carilla => {
-                carilla.addEventListener("click", function(event) {
-                    event.stopPropagation();
+        // Eventos para las carillas
+        // Eventos para las carillas
+        diente.querySelectorAll(".carilla").forEach(carilla => {
+            carilla.addEventListener("click", function(event) {
+                event.stopPropagation();
 
-                    // Deseleccionar todas las carillas de todos los dientes
-                    document.querySelectorAll(".carilla").forEach(c => c.classList.remove(
-                        "seleccionado"));
+                // Deseleccionar todas las carillas de todos los dientes
+                document.querySelectorAll(".carilla").forEach(c => c.classList.remove(
+                    "seleccionado"));
 
-                    // Seleccionar la nueva carilla
-                    carilla.classList.add("seleccionado");
+                // Seleccionar la nueva carilla
+                carilla.classList.add("seleccionado");
 
-                    // Obtener el número de diente y la etiqueta de la carilla seleccionada
-                    let numeroDiente = carilla.dataset.diente;
-                    let etiqueta = carilla.dataset.etiqueta;
+                // Obtener el número de diente y la etiqueta de la carilla seleccionada
+                let numeroDiente = carilla.dataset.diente;
+                let etiqueta = carilla.dataset.etiqueta;
 
-                    // Mostrar el modal con el número de diente y el estado seleccionado
-                    $('#modalCarilla').modal('show');
+                // Mostrar el modal con el número de diente y el estado seleccionado
+                $('#modalCarilla').modal('show');
 
-                    // Llenar los inputs del modal con el número de diente y el estado de la carilla
-                    $('#numeroDiente').val(numeroDiente);
-                    $('#estadoCarilla').val(etiqueta);
+                // Llenar los inputs del modal con el número de diente y el estado de la carilla
+                $('#numeroDiente').val(numeroDiente);
+                $('#estadoCarilla').val(etiqueta);
 
-                    // Llamar a la función del archivo externo
-                    guardar_elementocomponente();
-                });
+                // Llamar a la función del archivo externo
+                guardar_elementocomponente();
             });
+        });
 
 
 
-            return diente;
-        }
+        return diente;
+    }
 
 
-        // Ejemplo de creación de dientes:
-        // Para dentición permanente (adultos)
-        const adultos = {
-            superiorIzq: ["18", "17", "16", "15", "14", "13", "12", "11"],
-            superiorDer: ["21", "22", "23", "24", "25", "26", "27", "28"],
-            inferiorIzq: ["48", "47", "46", "45", "44", "43", "42", "41"],
-            inferiorDer: ["31", "32", "33", "34", "35", "36", "37", "38"]
-        };
+    // Ejemplo de creación de dientes:
+    // Para dentición permanente (adultos)
+    const adultos = {
+        superiorIzq: ["18", "17", "16", "15", "14", "13", "12", "11"],
+        superiorDer: ["21", "22", "23", "24", "25", "26", "27", "28"],
+        inferiorIzq: ["48", "47", "46", "45", "44", "43", "42", "41"],
+        inferiorDer: ["31", "32", "33", "34", "35", "36", "37", "38"]
+    };
 
-        // Para dentición primaria (niños)
-        const ninos = {
-            superiorIzq: ["55", "54", "53", "52", "51"],
-            superiorDer: ["61", "62", "63", "64", "65"],
-            inferiorIzq: ["85", "84", "83", "82", "81"],
-            inferiorDer: ["71", "72", "73", "74", "75"]
-        };
+    // Para dentición primaria (niños)
+    const ninos = {
+        superiorIzq: ["55", "54", "53", "52", "51"],
+        superiorDer: ["61", "62", "63", "64", "65"],
+        inferiorIzq: ["85", "84", "83", "82", "81"],
+        inferiorDer: ["71", "72", "73", "74", "75"]
+    };
 
-        // Función auxiliar para cargar dientes en un contenedor específico
-        function cargarDientes(contenedorId, listaNumeros) {
-            const contenedor = document.getElementById(contenedorId);
-            listaNumeros.forEach(num => contenedor.appendChild(crearDiente(num)));
-        }
+    // Función auxiliar para cargar dientes en un contenedor específico
+    function cargarDientes(contenedorId, listaNumeros) {
+        const contenedor = document.getElementById(contenedorId);
+        listaNumeros.forEach(num => contenedor.appendChild(crearDiente(num)));
+    }
 
-        // Cargar en las secciones de dentición permanente
-        cargarDientes("odontograma-adultos-superior-izq", adultos.superiorIzq);
-        cargarDientes("odontograma-adultos-superior-der", adultos.superiorDer);
-        cargarDientes("odontograma-adultos-inferior-izq", adultos.inferiorIzq);
-        cargarDientes("odontograma-adultos-inferior-der", adultos.inferiorDer);
+    // Cargar en las secciones de dentición permanente
+    cargarDientes("odontograma-adultos-superior-izq", adultos.superiorIzq);
+    cargarDientes("odontograma-adultos-superior-der", adultos.superiorDer);
+    cargarDientes("odontograma-adultos-inferior-izq", adultos.inferiorIzq);
+    cargarDientes("odontograma-adultos-inferior-der", adultos.inferiorDer);
 
-        // Cargar en las secciones de dentición primaria
-        cargarDientes("odontograma-ninos-superior-izq", ninos.superiorIzq);
-        cargarDientes("odontograma-ninos-superior-der", ninos.superiorDer);
-        cargarDientes("odontograma-ninos-inferior-izq", ninos.inferiorIzq);
-        cargarDientes("odontograma-ninos-inferior-der", ninos.inferiorDer);
+    // Cargar en las secciones de dentición primaria
+    cargarDientes("odontograma-ninos-superior-izq", ninos.superiorIzq);
+    cargarDientes("odontograma-ninos-superior-der", ninos.superiorDer);
+    cargarDientes("odontograma-ninos-inferior-izq", ninos.inferiorIzq);
+    cargarDientes("odontograma-ninos-inferior-der", ninos.inferiorDer);
 
-    });
+});
 </script>
 
 
 <script>
-    $(document).ready(function() {
-        $('.cara').on('click', function() {
-            // Resetear selección previa
-            $('.cara').removeClass('seleccionado');
+$(document).ready(function() {
+    $('.cara').on('click', function() {
+        // Resetear selección previa
+        $('.cara').removeClass('seleccionado');
 
-            let diente = $(this).closest('.diente').data('numero');
-            let cara = $(this).data('cara');
+        let diente = $(this).closest('.diente').data('numero');
+        let cara = $(this).data('cara');
 
-            $('#dienteSeleccionado').val(diente);
-            $('#caraSeleccionada').val(cara);
+        $('#dienteSeleccionado').val(diente);
+        $('#caraSeleccionada').val(cara);
 
-            // Marcar la cara actual como seleccionada
-            $(this).addClass('seleccionado');
+        // Marcar la cara actual como seleccionada
+        $(this).addClass('seleccionado');
 
-            $('#modalTratamiento').modal('show');
-        });
+        $('#modalTratamiento').modal('show');
+    });
 
-        $('#agregarTratamiento').on('click', function() {
-            let diente = $('#dienteSeleccionado').val();
-            let cara = $('#caraSeleccionada').val();
-            let tratamiento = $('#tratamiento').val();
-            let estado = $('#estadoTratamiento').val();
-            let fecha = new Date().toISOString().split('T')[0];
+    $('#agregarTratamiento').on('click', function() {
+        let diente = $('#dienteSeleccionado').val();
+        let cara = $('#caraSeleccionada').val();
+        let tratamiento = $('#tratamiento').val();
+        let estado = $('#estadoTratamiento').val();
+        let fecha = new Date().toISOString().split('T')[0];
 
-            let colorClass = "";
-            if (estado === "Por hacerse") {
-                colorClass = "estado-por-hacer";
-            } else if (estado === "Encontrado") {
-                colorClass = "estado-encontrado";
-            } else if (estado === "Realizado") {
-                colorClass = "estado-realizado";
-            }
+        let colorClass = "";
+        if (estado === "Por hacerse") {
+            colorClass = "estado-por-hacer";
+        } else if (estado === "Encontrado") {
+            colorClass = "estado-encontrado";
+        } else if (estado === "Realizado") {
+            colorClass = "estado-realizado";
+        }
 
-            // Aplicar el color del estado
-            $('.diente[data-numero="' + diente + '"] .cara[data-cara="' + cara + '"]')
-                .removeClass("seleccionado") // Eliminar la clase de selección
-                .addClass(colorClass); // Agregar la clase correspondiente
+        // Aplicar el color del estado
+        $('.diente[data-numero="' + diente + '"] .cara[data-cara="' + cara + '"]')
+            .removeClass("seleccionado") // Eliminar la clase de selección
+            .addClass(colorClass); // Agregar la clase correspondiente
 
-            // Agregar a la tabla
-            let nuevaFila = `<tr>
+        // Agregar a la tabla
+        let nuevaFila = `<tr>
             <td>${diente}</td>
             <td>${cara}</td>
             <td>${tratamiento}</td>
@@ -5069,15 +5427,15 @@
             <td>${fecha}</td>
         </tr>`;
 
-            $('#tablaTratamientos tbody').append(nuevaFila);
-            $('#modalTratamiento').modal('hide');
-        });
-
-        // Resetear valores cuando se cierra el modal
-        $('#modalTratamiento').on('hidden.bs.modal', function() {
-            $('#dienteSeleccionado').val('');
-            $('#caraSeleccionada').val('');
-            $('.cara').removeClass('seleccionado'); // Quitar selección al cerrar el modal
-        });
+        $('#tablaTratamientos tbody').append(nuevaFila);
+        $('#modalTratamiento').modal('hide');
     });
+
+    // Resetear valores cuando se cierra el modal
+    $('#modalTratamiento').on('hidden.bs.modal', function() {
+        $('#dienteSeleccionado').val('');
+        $('#caraSeleccionada').val('');
+        $('.cara').removeClass('seleccionado'); // Quitar selección al cerrar el modal
+    });
+});
 </script>

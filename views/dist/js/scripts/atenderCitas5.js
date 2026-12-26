@@ -19,14 +19,18 @@ _init();
 
 function _init() {
   storage_citas();
+  // cargarCertificado();
   listar_resumen();
   validarTabsAnamnesis();
   bloquearTabsMedicos();
   cargarAntecedentes();
   recuperarDiagnostico();
+  //NewselectConsentimientoCie();
+  //RecuperarNewselectConsentimientoCie();
   datatable_antecedentes();
   datatable_antecedentesfamiliares();
   cargarAntecedentesfamiliares();
+cargarUltimoHistorial();
   guardarHistorial();
   guardarMotivodeConsulta();
 
@@ -35,10 +39,215 @@ function _init() {
   generarNumerosOrden_laboratorio();
 
   cargarNumerodeRecetaEdi();
+  guardarCertificado();
+
+  //cargarConsentimientoinf();
+  guardarconsentimiento();
 
 
 }
 
+
+
+
+/* $(document).ready(function () {
+
+  $('#btn-certificado').on('click', function () {
+
+    cargarTipocontingencia(function () {
+
+      cargaraislamiento(function () {
+
+        cargarCertificado();
+
+      });
+
+    });
+
+  });
+
+}); */
+/* 
+function cargarTipocontingencia() {
+
+    peticionJWT({
+
+        url: urlServidor + 'citas/listarcontingencia',
+        type: 'GET',
+        dataType: 'json',
+
+        beforeSend: function (xhr) {
+
+            let token = localStorage.getItem('token');
+
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+
+        },
+
+        success: function (response) {
+
+            console.log(response);
+
+            let options = `
+                <option value="">
+                    Seleccione el tipo de contingencia
+                </option>
+            `;
+
+            response.tipo_contingencia.forEach(function (element) {
+
+                options += `
+                    <option value="${element.id}">
+                        ${element.contingencia}
+                    </option>
+                `;
+
+            });
+
+            $('#tipo-contingencia2').empty().append(options);
+
+        },
+
+        error: function (jqXHR, textStatus, errorThrown) {
+
+            console.log(jqXHR);
+            console.log(textStatus);
+            console.log(errorThrown);
+
+        }
+
+    });
+
+} */
+
+
+
+function cargarTipocontingencia(callback = null) {
+
+  peticionJWT({
+
+    url: urlServidor + 'citas/listarcontingencia',
+    type: 'GET',
+    dataType: 'json',
+
+    success: function (response) {
+
+      let options = '';
+
+      response.tipo_contingencia.forEach(element => {
+
+        options += `
+                    <option value="${element.id}">
+                        ${element.contingencia}
+                    </option>
+                `;
+
+      });
+
+      $('#tipo-contingencia2').html(options);
+
+      if (callback) {
+        callback();
+      }
+
+    }
+
+  });
+
+}
+
+/* function cargaraislamiento() {
+
+    peticionJWT({
+
+        url: urlServidor + 'citas/listaraislamiento',
+        type: 'GET',
+        dataType: 'json',
+
+        beforeSend: function (xhr) {
+
+            let token = localStorage.getItem('token');
+
+            if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+            }
+
+        },
+
+        success: function (response) {
+
+            console.log(response);
+
+            let options = `
+                <option value="">
+                    Seleccione el tipo de aislamiento
+                </option>
+            `;
+
+            response.aislamiento.forEach(function (element) {
+
+                options += `
+                    <option value="${element.id}">
+                        ${element.tipo_aislamiento}
+                    </option>
+                `;
+
+            });
+
+            $('#tipo-aislamiento2').empty().append(options);
+
+        },
+
+        error: function (jqXHR, textStatus, errorThrown) {
+
+            console.log(jqXHR);
+            console.log(textStatus);
+            console.log(errorThrown);
+
+        }
+
+    });
+
+} */
+
+
+
+
+function cargaraislamiento(callback = null) {
+
+  peticionJWT({
+
+    url: urlServidor + 'citas/listaraislamiento',
+    type: 'GET',
+    dataType: 'json',
+
+    success: function (response) {
+
+      let options = '';
+
+      response.aislamiento.forEach(element => {
+
+        options += `
+                    <option value="${element.id}">
+                        ${element.tipo_aislamiento}
+                    </option>
+                `;
+
+      });
+
+      $('#tipo-aislamiento2').html(options);
+
+      if (callback) {
+        callback();
+      }
+
+    }
+
+  });
+
+}
 
 function guardarLocalStorageReceta() {
 
@@ -2222,21 +2431,7 @@ function guardarHistorial() {
   $('#btn-guardar').click(function () {
 
     let citas_id = localStorage.getItem('citas_id');
-    
 
-    // =========================================
-    // CERTIFICADOS
-    // =========================================
-
-    let dia_descanso = $('#dia-descanso').val();
-    let actividad_laboral = $('#actividad-laboral').val();
-    let entidad_laboral = $('#entidad-trabajo').val();
-    let direccion = $('#direccion-trabajo').val();
-    let observacion = $('#observacion-certificado').val();
-
-    let tipo_contingencia_id = $('#tipo-contingencia option:selected').val();
-
-    let aislamiento_id = $('#tipo-aislamiento option:selected').val();
 
     // =========================================
     // EXAMEN FISICO
@@ -2294,38 +2489,11 @@ function guardarHistorial() {
     // ARRAYS
     // =========================================
 
-    let array4 = [];
+
     let array5 = [];
     let array8 = [];
 
-    // =========================================
-    // CERTIFICADO
-    // =========================================
 
-    if (
-      dia_descanso &&
-      actividad_laboral &&
-      entidad_laboral &&
-      direccion &&
-      observacion
-    ) {
-
-      let certificados_medicos = {
-
-        dia_descanso,
-        actividad_laboral,
-        entidad_laboral,
-        direccion,
-        observacion,
-        citas_id,
-        tipo_contingencia_id,
-        aislamiento_id
-
-      };
-
-      array4.push(certificados_medicos);
-
-    }
 
     // =========================================
     // EXAMEN FISICO
@@ -2411,7 +2579,7 @@ function guardarHistorial() {
 
       citas_id,
 
-      certificados_medicos: array4,
+
 
       examen_fisica: array5,
 
@@ -2525,12 +2693,626 @@ function ajaxGuardandohistorial(json) {
 
 
 
-/**GUARDAR ORDENES LABORATORIO  */
+/**guardar certificado  */
+
+
+function guardarCertificado() {
+
+  $('#guardarCertificadoMedico').click(function () {
+
+    let citas_id = localStorage.getItem('citas_id');
+    // alert(citas_id);
+    let json = {
+
+      citas_id,
+
+      dia_descanso: $('#dia-descanso').val(),
+
+      actividad_laboral: $('#actividad-laboral').val(),
+
+      entidad_laboral: $('#entidad-trabajo').val(),
+
+      direccion: $('#direccion-trabajo').val(),
+
+      observacion: $('#observacion-certificado').val(),
+
+      tipo_contingencia_id: $('#tipo-contingencia2').val(),
+
+      aislamiento_id: $('#tipo-aislamiento2').val()
+
+    };
+
+    console.log(json);
+
+    peticionJWT({
+
+      url: urlServidor + 'certificadomedico/certificadosguardar',
+      type: 'POST',
+      data: json,
+      dataType: 'json',
+
+      beforeSend: function (xhr) {
+
+        let token = localStorage.getItem('token');
+
+        if (token) {
+          xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+        }
+
+      },
+
+      success: function (response) {
+
+        Swal.fire({
+
+          icon: 'success',
+          title: 'Certificado guardado'
+
+        });
+
+      },
+
+      error: function () {
+
+        Swal.fire({
+
+          icon: 'error',
+          title: 'Error al guardar'
+
+        });
+
+      }
+
+    });
+
+  });
+
+}
+
+
+
+
+function cargarCertificado() {
+
+  let citas_id = localStorage.getItem('citas_id');
+
+  peticionJWT({
+
+    url: urlServidor + 'certificadomedico/certificadocargar/' + citas_id,
+
+    type: 'GET',
+
+    dataType: 'json',
+
+    beforeSend: function (xhr) {
+
+      let token = localStorage.getItem('token');
+
+      if (token) {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+      }
+
+    },
+
+    success: function (response) {
+
+      console.log(response);
+
+      if (response.status) {
+
+        let data = response.certificado;
+
+        $('#dia-descanso').val(data.dia_descanso);
+
+        $('#actividad-laboral').val(data.actividad_laboral);
+
+        $('#entidad-trabajo').val(data.entidad_laboral);
+
+        $('#direccion-trabajo').val(data.direccion);
+
+        $('#observacion-certificado').val(data.observacion);
+
+        $('#tipo-contingencia2').val(data.tipo_contingencia_id);
+
+        $('#tipo-aislamiento2').val(data.aislamiento_id);
+
+      }
+
+    }
+
+  });
+
+}
+
+
+
+$('#btn-certificado').click(function () {
+
+  cargarTipocontingencia();
+
+  cargaraislamiento();
+
+  setTimeout(() => {
+
+    cargarCertificado();
+
+  }, 500);
+
+});
+
+
+$(document).ready(function () {
+    NewselectConsentimientoCie();
+});
+
+$('#btn-consentimiento').click(function () {
+
+  cargarConsentimientoinf();
+
+
+
+  /*   setTimeout(() => {
+  
+      cargarConsentimientoinf();
+  
+    }, 500); */
+
+});
+
+/**< GUARDAR CONSENTIMIENTO  */
+
+
+
+
+/* function guardarconsentimiento() {
+
+  $('#guardar-consentimiento').click(function () {
+
+    let citas_id = localStorage.getItem('citas_id');
+    let grafico = $('#c-grafico')[0].files[0];
+
+    let def1 = (grafico == undefined) ? 'grafico.jpg' : grafico.name;
+
+    // alert(citas_id);
+    let json = {
+
+      citas_id,
+
+
+      co_para: $('#c-informadopara').val(),
+      co_servicio: $('#c-servicio').val(),
+      diagnosticocie10_id: $('#c-diagnostico').val(),
+      co_procedimientorecomendado: $('#c-procedimiento').val(),
+      grafico: def1,
+
+      co_conciste: $('#c-consiste').val(),
+      co_realiza: $('#c-realiza').val(),
+
+      co_duracion: $('#c-duracion').val(),
+      co_beneficios: $('#c-beneficios').val(),
+      co_riesgos: $('#c-riesgosfrecuentes').val(),
+      co_riesgosgraves: $('#c-riesgosgraves').val(),
+      co_riesgosespecificos: $('#c-riesgosespecificos').val(),
+      co_alternativas: $('#c-alternativas').val(),
+      co_descripcion: $('#c-descripcion').val(),
+      co_consecuencias: $('#c-consecuencia').val(),
+
+
+    };
+
+    console.log(json);
+
+    peticionJWT({
+
+      url: urlServidor + 'consentimiento/guardarconsentimiento',
+      type: 'POST',
+      data: json,
+      dataType: 'json',
+
+      beforeSend: function (xhr) {
+
+        let token = localStorage.getItem('token');
+
+        if (token) {
+          xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+        }
+
+      },
+
+      success: function (response) {
+
+        Swal.fire({
+
+          icon: 'success',
+          title: 'Consentimiento guardado'
+
+        });
+
+      },
+
+      error: function () {
+
+        Swal.fire({
+
+          icon: 'error',
+          title: 'Error al guardar'
+
+        });
+
+      }
+
+    });
+
+
+
+    
+  if (json.producto.imagen == 'grafico.jpg') {
+
+    } else {
+        let imagen = $('#imagen-Producto')[0].files[0];
+        let formData = new FormData();
+        formData.append('fichero', imagen);
+
+        peticionJWT({
+            // la URL para la petición
+            url: urlServidor + 'consentimiento/subirGraficoPdf',
+            // especifica si será una petición POST o GET
+            type: 'POST',
+            // el tipo de información que se espera de respuesta
+            data: formData,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+            beforeSend: function(xhr) {
+                // Envía el token JWT en el encabezado Authorization
+                let token = localStorage.getItem('token');
+                if (token) {
+                    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+                }
+            },
+            success: function (responseImg) {
+                if (responseImg.estado) {
+
+                }
+            },
+            error: function (jqXHR, status, error) {
+                console.log('Disculpe, existió un problema');
+            },
+            complete: function (jqXHR, status) {
+                // console.log('Petición realizada');
+            }
+        });
+    }
+
+  });
+
+}
+ */
+
+
+function guardarconsentimiento() {
+
+  $('#guardar-consentimiento').click(function () {
+
+    let citas_id = localStorage.getItem('citas_id');
+    let grafico = $('#c-grafico')[0].files[0];
+
+    let nombreGrafico = grafico ? grafico.name : 'grafico.jpg';
+
+    let json = {
+
+      citas_id,
+
+      co_para: $('#c-informadopara').val(),
+      co_servicio: $('#c-servicio').val(),
+      diagnosticocie10_id: $('#c-diagnostico').val(),
+      co_procedimientorecomendado: $('#c-procedimiento').val(),
+      grafico: nombreGrafico,
+
+      co_conciste: $('#c-consiste').val(),
+      co_realiza: $('#c-realiza').val(),
+      co_duracion: $('#c-duracion').val(),
+      co_beneficios: $('#c-beneficios').val(),
+      co_riesgos: $('#c-riesgosfrecuentes').val(),
+      co_riesgosgraves: $('#c-riesgosgraves').val(),
+      co_riesgosespecificos: $('#c-riesgosespecificos').val(),
+      co_alternativas: $('#c-alternativas').val(),
+      co_descripcion: $('#c-descripcion').val(),
+      co_consecuencias: $('#c-consecuencia').val()
+
+    };
+
+    peticionJWT({
+
+      url: urlServidor + 'consentimiento/guardarconsentimiento',
+      type: 'POST',
+      data: json,
+      dataType: 'json',
+
+      beforeSend: function (xhr) {
+
+        let token = localStorage.getItem('token');
+
+        if (token) {
+          xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+        }
+
+      },
+
+      success: function (response) {
+
+        if (grafico) {
+
+          let formData = new FormData();
+          formData.append('fichero', grafico);
+
+          peticionJWT({
+
+            url: urlServidor + 'consentimiento/subirGraficoPdf',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+
+            beforeSend: function (xhr) {
+
+              let token = localStorage.getItem('token');
+
+              if (token) {
+                xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+              }
+
+            },
+
+            success: function (responseImg) {
+
+              Swal.fire({
+                icon: 'success',
+                title: 'Consentimiento guardado'
+              });
+
+            },
+
+            error: function () {
+
+              Swal.fire({
+                icon: 'warning',
+                title: 'Consentimiento guardado, pero hubo un error al subir el gráfico'
+              });
+
+            }
+
+          });
+
+        } else {
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Consentimiento guardado'
+          });
+
+        }
+
+      },
+
+      error: function () {
+
+        Swal.fire({
+          icon: 'error',
+          title: 'Error al guardar'
+        });
+
+      }
+
+    });
+
+  });
+
+}
+
+
+function cargarConsentimientoinf() {
+
+  let citas_id = localStorage.getItem('citas_id');
+
+  peticionJWT({
+
+    url: urlServidor + 'consentimiento/cargarconsentimiento/' + citas_id,
+
+    type: 'GET',
+
+    dataType: 'json',
+
+    beforeSend: function (xhr) {
+
+      let token = localStorage.getItem('token');
+
+      if (token) {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+      }
+
+    },
+
+    success: function (response) {
+
+      console.log(response);
+
+      if (response.status) {
+
+        let data = response.consentimiento;
+
+        $('#c-informadopara').val(data.co_para);
+
+        $('#c-servicio').val(data.co_servicio);
+
+        $('#c-procedimiento').val(data.co_procedimientorecomendado);
+
+        $('#c-consiste').val(data.co_conciste);
+
+        $('#c-realiza').val(data.co_realiza);
+
+        $('#c-duracion').val(data.co_duracion);
+
+        $('#c-beneficios').val(data.co_beneficios);
+        /*     $('#c-diagnostico').val(data.diagnosticocie10_id); */
+
+        $('#c-diagnostico')
+          .val(String(data.diagnosticocie10_id))
+          .trigger('change');
+
+        $('#c-riesgosfrecuentes').val(data.co_riesgos);
+        $('#c-riesgosgraves').val(data.co_riesgosgraves);
+        $('#c-riesgosespecificos').val(data.co_riesgosespecificos);
+        $('#c-alternativas').val(data.co_alternativas);
+        $('#c-descripcion').val(data.co_descripcion);
+        $('#c-consecuencia').val(data.co_consecuencias);
+
+
+      }
+
+    }
+
+  });
+
+}
+
+
+
+/* 
+function NewselectConsentimientoCie() {
+  peticionJWT({
+    // la URL para la petición
+    url: urlServidor + "diagnostico/listar",
+    // especifica si será una petición POST o GET
+    type: "GET",
+    // el tipo de información que se espera de respuesta
+    dataType: "json",
+    beforeSend: function (xhr) {
+      // Envía el token JWT en el encabezado Authorization
+      let token = localStorage.getItem('token');
+      if (token) {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+      }
+    },
+    success: function (response) {
+      console.log(response);
+      if (response.status) {
+        let data = response.diagnostico.map(element => ({
+          id: element.id,
+          text: element.clave + ' ' + element.descripcion,
+        }));
+
+        $('#c-diagnostico').select2({
+          data: data,
+          dropdownParent: $('#modal-registrar-consentimiento'), // ID corregido  
+          width: '100%',
+          allowClear: true,
+          placeholder: "Seleccione el medicamento",
+          minimumResultsForSearch: 0
+
+        });
+      }
+    },
+    error: function (jqXHR, status, error) {
+      console.log("Disculpe, existió un problema");
+    },
+    complete: function (jqXHR, status) {
+      // console.log('Petición realizada');
+    },
+  });
+}
+ */
+
+
+function NewselectConsentimientoCie() {
+
+  peticionJWT({
+
+    url: urlServidor + "diagnostico/listar",
+    type: "GET",
+    dataType: "json",
+
+    success: function (response) {
+
+      if (response.status) {
+
+        let data = response.diagnostico.map(element => ({
+          id: element.id,
+          text: element.clave + ' ' + element.descripcion
+        }));
+
+        $('#c-diagnostico').empty();
+
+        $('#c-diagnostico').select2({
+          data: data,
+          dropdownParent: $('#modal-registrar-consentimiento'),
+          width: '100%'
+        });
+
+        // AQUÍ cargar consentimiento
+        cargarConsentimientoinf();
+      }
+    }
+  });
+}
+
+
+
+function RecuperarNewselectConsentimientoCie() {
+  peticionJWT({
+    // la URL para la petición
+    url: urlServidor + "diagnostico/listar",
+    // especifica si será una petición POST o GET
+    type: "GET",
+    // el tipo de información que se espera de respuesta
+    dataType: "json",
+    beforeSend: function (xhr) {
+      // Envía el token JWT en el encabezado Authorization
+      let token = localStorage.getItem('token');
+      if (token) {
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+      }
+    },
+    success: function (response) {
+      console.log(response);
+      if (response.status) {
+        let data = response.diagnostico.map(element => ({
+          id: element.id,
+          text: element.clave + ' ' + element.descripcion,
+        }));
+
+        $('#c-diagnostico').select2({
+          data: data,
+          dropdownParent: $('#modal-registrar-consentimiento'), // ID corregido  
+          width: '100%',
+          allowClear: true,
+          placeholder: "Seleccione el medicamento",
+          minimumResultsForSearch: 0
+
+        });
+      }
+    },
+    error: function (jqXHR, status, error) {
+      console.log("Disculpe, existió un problema");
+    },
+    complete: function (jqXHR, status) {
+      // console.log('Petición realizada');
+    },
+  });
+}
 
 
 
 
 function ajaxGuardandolaboratorio(json2) {
+
+
+  /**GUARDAR ORDENES LABORATORIO  */
+
+
+
+
   peticionJWT({
     url: urlServidor + 'laboratorio/guardarOrden',
     type: 'POST',
@@ -5296,18 +6078,6 @@ function cargarlistardiagnostico(id) {
   });
 }
 
-/* let recupdiagnostico = false;
-
-$('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
-  const targetTab = $(e.target).attr('href');
-
-  if (targetTab === '#tab_14' && !recupdiagnostico) {
-    
-    recupdiagnostico = true;
-  }
-});
- */
-
 
 function recuperarDiagnostico() {
   peticionJWT({
@@ -5330,36 +6100,6 @@ function recuperarDiagnostico() {
           option += `<option value=${element.id}>${element.clave} - ${element.descripcion} </option>`;
         });
         $('#editar-diagnostico').html(option);
-
-
-        /*     if (response.status) {
-              let data = response.diagnostico.map(element => ({
-                  id: element.id,
-                  text: element.clave + ' - ' + element.descripcion
-              }));
-      
-              $('#editar-diagnostico').select2({
-                  data: data,
-                 
-              });
-  
-            } */
-
-
-        /*      if (response.status) {
-               let data = [{ id: 0, text: 'Seleccione el Diagnostico' }];
-               response.diagnostico.forEach(element => {
-                   data.push({ id: element.id, text: `${element.clave} - ${element.descripcion}` });
-               });
- 
-               $('#editar-diagnostico').select2({
-                   data: data
-               });
-               
-               */
-
-
-
 
 
       }
@@ -8791,7 +9531,7 @@ function habilitarTabsMedicos() {
 
 function validarTabsAnamnesis() {
 
-    let citas_id = localStorage.getItem('citas_id');
+  let citas_id = localStorage.getItem('citas_id');
 
 
   peticionJWT({
@@ -8846,5 +9586,60 @@ function validarTabsAnamnesis() {
     }
 
   });
+
+}
+
+
+ 
+
+function cargarUltimoHistorial() {
+
+    const pacienteId = localStorage.getItem("paciente_id");
+    console.log(pacienteId);
+    
+
+    if (!pacienteId) {
+        console.log("No existe paciente_id en localStorage");
+        return;
+    }
+
+    $.ajax({
+        
+        url: urlServidor + 'citas/ultimo/' + pacienteId,
+       
+        type: "GET",
+        dataType: "json",
+           beforeSend: function (xhr) {
+
+      let token = localStorage.getItem('token');
+
+      if (token) {
+
+        xhr.setRequestHeader(
+          'Authorization',
+          'Bearer ' + token
+        );
+
+      }
+
+    },
+        success: function (response) {
+
+          
+          if (response.success) {
+              console.log(response);
+
+                $("#antecedentes").val(response.data.antecedentes || "");
+                $("#alergias").val(response.data.alergias || "");
+                $("#ant-familiares").val(response.data.antecedentes_familiares || "");
+
+                // Si luego quieres también precargar esto
+                // $("#enfermedad-actual").val(response.data.enfermedad_actual || "");
+            }
+        },
+        error: function (error) {
+            console.error(error);
+        }
+    });
 
 }
